@@ -1,31 +1,24 @@
 <main>
   <section class="hero">
-    <h1>Product tours for Angular,<br /><span class="grad">done properly.</span></h1>
-    <p class="lead">
-      Animated spotlight, smart positioning, interactive steps, signals, SSR-safe, accessible and
-      RTL-ready. Zero dependencies beyond Angular.
-    </p>
-    <div class="hero-actions">
-      <button class="btn btn-primary" type="button" (click)="startWelcome()">
-        ▶ Take the tour
-      </button>
-      <a class="btn" routerLink="/docs">Read the docs →</a>
-      <button class="btn install" type="button" (click)="copy('install', snippets.install)">
-        <code>{{ snippets.install }}</code>
-        <span class="muted">{{ copied() === 'install' ? 'Copied' : 'Copy' }}</span>
-      </button>
+    <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hero-copy">
+      <h1>Product tours for Angular, <span class="grad">done properly.</span></h1>
+      <p class="lead">
+        Animated spotlight, smart positioning, interactive steps, signals, SSR-safe, accessible and
+        RTL-ready. Zero dependencies beyond Angular.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" (click)="startWelcome()">
+          ▶ Take the tour
+        </button>
+        <a class="btn" routerLink="/docs">Read the docs →</a>
+        <button class="btn install" type="button" (click)="copy('install', snippets.install)">
+          <code>{{ snippets.install }}</code>
+          <span class="muted">{{ copied() === 'install' ? 'Copied' : 'Copy' }}</span>
+        </button>
+      </div>
     </div>
-    <ul class="features">
-      <li style="--i: 1">0 dependencies</li>
-      <li style="--i: 2">Morphing spotlight</li>
-      <li style="--i: 3">Auto flip &amp; shift</li>
-      <li style="--i: 4">Wait for click / input</li>
-      <li style="--i: 5">Async hooks</li>
-      <li style="--i: 6">Remembers seen tours</li>
-      <li style="--i: 7">Keyboard &amp; screen readers</li>
-      <li style="--i: 8">Dark mode &amp; RTL</li>
-      <li style="--i: 9">Mobile bottom sheet</li>
-    </ul>
+    <app-hero-scene class="hero-scene" />
   </section>
 
   <!-- ------------------------------------------------------------ mock app -->
@@ -73,6 +66,9 @@
   </section>
 
   <!-- ------------------------------------------------------------ examples -->
+  <h2 appReveal class="section-title">Built for real apps</h2>
+  <app-feature-loops />
+
   <h2 appReveal class="section-title">Examples</h2>
   <div class="grid">
     <article appReveal class="card">

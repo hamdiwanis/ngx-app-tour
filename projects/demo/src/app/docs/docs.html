@@ -76,39 +76,41 @@
             </div>
           }
           @case ('table') {
-            @if (!b.head[0] && !b.head[1]) {
-              <div class="feature-grid">
-                @for (r of b.rows; track $index) {
-                  <div class="feature" [style.--i]="$index">
-                    <div class="feature-title" [innerHTML]="r[0]"></div>
-                    <div class="feature-text" [innerHTML]="r[1]"></div>
-                  </div>
+            <div class="table-wrap">
+              <table>
+                @if (b.head[0] || b.head[1]) {
+                  <thead>
+                    <tr>
+                      @for (c of b.head; track $index) {
+                        <th>{{ c }}</th>
+                      }
+                    </tr>
+                  </thead>
                 }
-              </div>
-            } @else {
-              <div class="table-wrap">
-                <table>
-                  @if (b.head[0] || b.head[1]) {
-                    <thead>
-                      <tr>
-                        @for (c of b.head; track $index) {
-                          <th>{{ c }}</th>
-                        }
-                      </tr>
-                    </thead>
+                <tbody>
+                  @for (r of b.rows; track $index) {
+                    <tr>
+                      @for (c of r; track $index) {
+                        <td [innerHTML]="c"></td>
+                      }
+                    </tr>
                   }
-                  <tbody>
-                    @for (r of b.rows; track $index) {
-                      <tr>
-                        @for (c of r; track $index) {
-                          <td [innerHTML]="c"></td>
-                        }
-                      </tr>
-                    }
-                  </tbody>
-                </table>
-              </div>
-            }
+                </tbody>
+              </table>
+            </div>
+          }
+          @case ('features') {
+            <div class="feature-grid">
+              @for (f of b.items; track f.title) {
+                <div class="feature" [style.--i]="$index">
+                  <span class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" [innerHTML]="icon(f.icon)"></svg>
+                  </span>
+                  <div class="feature-title">{{ f.title }}</div>
+                  <div class="feature-text">{{ f.text }}</div>
+                </div>
+              }
+            </div>
           }
           @case ('demo') {
             <div class="demo">

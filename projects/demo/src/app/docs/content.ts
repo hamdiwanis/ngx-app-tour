@@ -9,12 +9,16 @@ export type DemoId =
   | 'events'
   | 'once';
 
+export type FeatureIcon =
+  'zero' | 'spot' | 'flip' | 'tap' | 'route' | 'check' | 'a11y' | 'globe' | 'ng';
+
 export type Block =
   | { kind: 'p'; html: string }
   | { kind: 'h'; text: string }
   | { kind: 'code'; code: string; lang?: 'ts' | 'html' | 'css' | 'bash'; title?: string }
   | { kind: 'table'; head: string[]; rows: string[][] }
   | { kind: 'demo'; demo: DemoId }
+  | { kind: 'features'; items: { icon: FeatureIcon; title: string; text: string }[] }
   | { kind: 'note'; html: string; tone?: 'tip' | 'warn' };
 
 export interface Section {
@@ -48,44 +52,56 @@ export const SECTIONS: Section[] = [
       p(
         'ngx-app-tour highlights parts of your app one step at a time, with a popover that explains each one. It is built for real apps: targets that load late, steps on other routes, steps the user has to <em>do</em>, and tours that should only show once.',
       ),
-      table(
-        ['', ''],
-        [
-          [
-            '<strong>Zero dependencies</strong>',
-            'Own positioning, spotlight and scrolling. No CDK, no UI kit. ~14 kB gzipped.',
-          ],
-          [
-            '<strong>Moving spotlight</strong>',
-            'Morphs between targets and follows them through scrolling, resizing and layout shifts.',
-          ],
-          [
-            '<strong>Always on screen</strong>',
-            'Flips and shifts to stay visible; a bottom sheet on phones.',
-          ],
-          [
-            '<strong>Interactive</strong>',
-            'Wait for a click, a key, a valid form, or any DOM event.',
-          ],
-          [
-            '<strong>Real-app ready</strong>',
-            'Waits for lazy content, navigates routes, runs async hooks.',
-          ],
-          [
-            '<strong>Shows once</strong>',
-            'Remembers completed or skipped tours; storage is pluggable.',
-          ],
-          [
-            '<strong>Accessible</strong>',
-            'Dialog semantics, focus management, keyboard, reduced motion.',
-          ],
-          ['<strong>Global</strong>', 'Translatable labels; placements and keys mirror in RTL.'],
-          [
-            '<strong>Modern Angular</strong>',
-            'Standalone, signals, zoneless-ready, SSR-safe, strictly typed.',
-          ],
+      {
+        kind: 'features',
+        items: [
+          {
+            icon: 'zero',
+            title: 'Zero dependencies',
+            text: 'Own positioning, spotlight and scrolling. No CDK, no UI kit. ~14 kB gzipped.',
+          },
+          {
+            icon: 'spot',
+            title: 'Moving spotlight',
+            text: 'Morphs between targets and follows them through scrolling and resizing.',
+          },
+          {
+            icon: 'flip',
+            title: 'Always on screen',
+            text: 'Flips and shifts to stay visible; a bottom sheet on phones.',
+          },
+          {
+            icon: 'tap',
+            title: 'Interactive',
+            text: 'Wait for a click, a key, a valid form, or any DOM event.',
+          },
+          {
+            icon: 'route',
+            title: 'Real-app ready',
+            text: 'Waits for lazy content, navigates routes, runs async hooks.',
+          },
+          {
+            icon: 'check',
+            title: 'Shows once',
+            text: 'Remembers completed or skipped tours; storage is pluggable.',
+          },
+          {
+            icon: 'a11y',
+            title: 'Accessible',
+            text: 'Dialog semantics, focus management, keyboard, reduced motion.',
+          },
+          {
+            icon: 'globe',
+            title: 'Global',
+            text: 'Translatable labels; placements and keys mirror in RTL.',
+          },
+          {
+            icon: 'ng',
+            title: 'Modern Angular',
+            text: 'Standalone, signals, zoneless-ready, SSR-safe, strictly typed.',
+          },
         ],
-      ),
+      },
       demo('quick'),
     ],
   },
@@ -642,7 +658,9 @@ export function sectionText(s: Section): string {
             ? b.code
             : b.kind === 'table'
               ? b.rows.flat().map(strip).join(' ')
-              : '',
+              : b.kind === 'features'
+                ? b.items.map((f) => `${f.title} ${f.text}`).join(' ')
+                : '',
     ),
   ]
     .join(' ')
