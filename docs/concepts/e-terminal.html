@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><title>E · Terminal (Bun / Deno)</title><style>*{box-sizing:border-box}body{margin:0;font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+a{color:inherit;text-decoration:none}code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.nav{display:flex;align-items:center;gap:28px;height:64px}.nav .brand{display:flex;align-items:center;gap:10px;font-weight:700}.nav .brand svg{width:26px}.nav .sp{flex:1}.nav a.l{font-size:14px;opacity:.7}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:12px;font-weight:600;font-size:15px}
+.k{color:#c792ea}.s{color:#c3e88d}.p{color:#82aaff}.c{color:#6b7a5a;font-style:italic}.t{color:#f07178}.n{color:#f78c6c}
+.label{position:fixed;bottom:14px;left:14px;z-index:99;padding:6px 12px;border-radius:999px;background:#111;color:#e3f99c;font:600 12px ui-monospace,monospace}
+.app{text-align:left;position:relative;display:grid;grid-template-columns:150px 1fr;height:100%;border-radius:14px;overflow:hidden;background:#fff;color:#1b1f27;font-size:13px}
+.app-side{display:grid;align-content:start;gap:12px;padding:18px 14px;border-right:1px solid #eef0e8}.app-side b{width:26px;height:26px;border-radius:7px;background:#84bd00;margin-bottom:8px}.app-side i{height:9px;border-radius:5px;background:#eceee6}.app-side i.on{background:#d6e9a6}
+.app-main{padding:16px;display:grid;gap:12px;align-content:start}.app-top{display:flex;gap:10px}.app-search{flex:1;padding:9px 12px;border:1px solid #e6e8df;border-radius:9px;color:#9aa09a}.app-btn{padding:9px 14px;border-radius:9px;background:#628200;color:#fff;font-weight:600}
+.app-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.app-stats div{padding:12px;border:1px solid #e6e8df;border-radius:10px;display:grid}.app-stats small{color:#7b8178}.app-stats strong{font-size:20px}
+.app-stats .hl{position:relative;z-index:2;box-shadow:0 0 0 4px #84bd00aa,0 0 0 9999px #0f1a0080;background:#fff}
+.app-chart{display:flex;align-items:flex-end;gap:8px;height:120px;padding:12px;border:1px solid #e6e8df;border-radius:10px}.app-chart span{flex:1;border-radius:4px 4px 1px 1px;background:linear-gradient(#84bd00,#628200)}
+.pop{position:absolute;z-index:3;left:44%;top:200px;width:250px;padding:16px;border-radius:12px;background:#fff;box-shadow:0 20px 50px -10px #0008;overflow:hidden}.pop .bar{position:absolute;inset:0 60% auto 0;height:3px;background:#628200}.pop b{font-size:14px}.pop p{margin:6px 0 12px;color:#5d6675;font-size:12.5px}
+.pop::before{content:"";position:absolute;top:-6px;left:60px;width:12px;height:12px;background:#fff;rotate:45deg}
+.pf{display:flex;align-items:center;gap:8px;font-size:12px}.pf span{flex:1;color:#7b8178}.pf em{font-style:normal;padding:5px 10px;border-radius:7px;border:1px solid #e6e8df}.pf u{text-decoration:none;padding:5px 12px;border-radius:7px;background:#628200;color:#fff;font-weight:600}
+
+body{background:#070a04;color:#d8e2c8}.nav a.l{opacity:.6}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:80px 0 70px}
+.tag{font:12px ui-monospace,monospace;color:#84bd00}.tag::before{content:"// "}
+h1{margin:14px 0 20px;font:800 64px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:-.05em;color:#f1f6e8}h1 span{color:#84bd00}
+.lead{color:#98a387;font-size:18px;max-width:480px}.pri{background:#84bd00;color:#0c1400}.sec{border:1px solid #2a3519;color:#cfd8c0}
+.term{border-radius:14px;background:#0e1308;border:1px solid #232d15;box-shadow:0 30px 90px -30px #84bd0055;font:14px/1.75 ui-monospace,monospace;overflow:hidden}
+.bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid #1d2611}.bar i{width:11px;height:11px;border-radius:50%;background:#2a3519}.bar span{margin-left:10px;color:#5d6a49;font-size:12px}
+.term pre{margin:0;padding:18px 20px;color:#b9c6a4}.pr{color:#84bd00}.ok{color:#84bd00}.dim{color:#5d6a49}.hi{color:#e3f99c}
+.cur{display:inline-block;width:9px;height:17px;background:#84bd00;vertical-align:-3px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #1d2611;border-radius:14px;overflow:hidden}
+.facts div{padding:26px;border-left:1px solid #1d2611}.facts div:first-child{border:0}.facts b{display:block;font:700 34px ui-monospace,monospace;color:#e3f99c}.facts span{color:#7d8a69;font-size:13.5px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:70px 0 80px}.box{padding:26px;border:1px solid #1d2611;border-radius:14px;background:#0b1006}.box h3{margin:0 0 12px;font:600 14px ui-monospace,monospace;color:#84bd00}
+.box ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}.box li{display:flex;gap:10px;color:#b4c09f}.box li::before{content:"→";color:#628200}
+.box .app{height:300px;font-size:11px}.box .pop{top:140px;left:36%;width:220px}.box .app-chart{height:90px}
+</style></head><body><div class="label">E · Terminal (Bun / Deno)</div><div class="wrap"><nav class="nav"><a class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440"><path d="M200 22 382 84 354 340 200 424 46 340 18 84Z" fill="#84bd00"/><path d="M200 22 382 84 354 340 200 424Z" fill="#628200"/><path d="M18 84 200 22 382 84 380 100 200 39 20 100Z" fill="#e3f99c"/><g fill="#314a00"><path d="M72 104h62v38H72l14-19z"/><rect x="127" y="104" width="9" height="250" rx="4.5"/><circle cx="201" cy="146" r="21"/><rect x="128" y="172" width="80" height="20" rx="10"/><rect x="174" y="170" width="54" height="98" rx="18"/><path d="M222 180l30 34-26 34" fill="none" stroke="#314a00" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><rect x="174" y="250" width="23" height="106" rx="11.5"/><rect x="205" y="250" width="23" height="106" rx="11.5"/></g></svg>
+ ngx-app-tour</a><span class="sp"></span><a class="l">docs</a><a class="l">api</a><a class="l">examples</a><a class="l">github</a></nav>
+<section class="hero"><div><div class="tag">product tours for angular</div><h1>npm i<br><span>ngx-app-tour</span></h1><p class="lead">One package. No dependencies. A spotlight, a popover, and steps that wait for your users. That's it.</p><a class="btn pri">Read the docs</a> <a class="btn sec">▶ Run the demo</a></div>
+<div class="term"><div class="bar"><i></i><i></i><i></i><span>~/my-app</span></div><pre><span class="pr">❯</span> npm i ngx-app-tour
+<span class="dim">added 1 package in 0.8s</span>
+<span class="dim">dependencies:</span> <span class="hi">none</span> <span class="ok">✓</span>
+
+<span class="pr">❯</span> ng build
+<span class="dim">  ngx-app-tour</span>     <span class="hi">14.1 kB</span> <span class="dim">gzip</span>
+<span class="ok">✓</span> built in 2.1s
+
+<span class="pr">❯</span> <span class="cur"></span></pre></div></section>
+<div class="facts"><div><b>0</b><span>runtime dependencies</span></div><div><b>14 kB</b><span>gzipped, CSS included</span></div><div><b>22+</b><span>Angular version</span></div><div><b>SSR</b><span>safe on the server</span></div></div>
+<div class="cols"><div class="box"><h3>what you get</h3><ul><li>Spotlight that morphs between targets</li><li>Popover that flips, shifts, and docks on phones</li><li>Steps that wait for clicks, keys, valid forms</li><li>Routes, async hooks, lazy targets</li><li>Show-once memory, events, RTL, a11y</li></ul></div><div class="box"><h3>what it looks like</h3><div class="app"><div class="app-side"><b></b><i class="on"></i><i></i><i></i><i></i></div><div class="app-main"><div class="app-top"><div class="app-search">Search reports…</div><div class="app-btn">+ New report</div></div><div class="app-stats"><div><small>Revenue</small><strong>$48.2k</strong></div><div class="hl"><small>Active users</small><strong>3,914</strong></div><div><small>Conversion</small><strong>4.6%</strong></div></div><div class="app-chart"><span style="height:40%"></span><span style="height:55%"></span><span style="height:48%"></span><span style="height:70%"></span><span style="height:62%"></span><span style="height:80%"></span><span style="height:66%"></span><span style="height:92%"></span><span style="height:74%"></span><span style="height:96%"></span></div></div><div class="pop"><div class="bar"></div><b>Active users</b><p>Everyone who signed in this week. Click a card to drill down.</p><div class="pf"><span>2 of 5</span><em>Back</em><u>Next</u></div></div></div></div></div></div></body></html>

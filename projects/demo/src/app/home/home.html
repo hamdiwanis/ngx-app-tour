@@ -1,0 +1,243 @@
+<main>
+  <section class="hero">
+    <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hero-copy">
+      <h1>Product tours for Angular, <span class="grad">done properly.</span></h1>
+      <p class="lead">
+        Animated spotlight, smart positioning, interactive steps, signals, SSR-safe, accessible and
+        RTL-ready. Zero dependencies beyond Angular.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" (click)="startWelcome()">
+          ▶ Take the tour
+        </button>
+        <a class="btn" href="https://hamdiwanis.github.io/ngx-app-tour/">Read the docs →</a>
+        <button class="btn install" type="button" (click)="copy('install', snippets.install)">
+          <code>{{ snippets.install }}</code>
+          <span class="muted">{{ copied() === 'install' ? 'Copied' : 'Copy' }}</span>
+        </button>
+      </div>
+    </div>
+    <app-hero-scene class="hero-scene" />
+  </section>
+
+  <!-- ------------------------------------------------------------ mock app -->
+  <section appReveal class="frame" aria-label="Demo app">
+    <aside class="side" tourAnchor="nav">
+      <div class="side-logo">◆ Acme</div>
+      @for (
+        item of ['Overview', 'Reports', 'Customers', 'Billing', 'Settings'];
+        track item;
+        let i = $index
+      ) {
+        <a class="side-item" [class.active]="i === 0">{{ item }}</a>
+      }
+    </aside>
+    <div class="app">
+      <div class="app-top">
+        <input
+          class="search"
+          tourAnchor="search"
+          type="search"
+          placeholder="Search reports, customers…"
+          aria-label="Search"
+        />
+        <button class="btn btn-primary" type="button" tourAnchor="new-report">+ New report</button>
+      </div>
+      <div class="stats" tourAnchor="stats">
+        @for (s of stats; track s.label; let i = $index) {
+          <div class="stat" [tourAnchor]="'stat-' + i">
+            <div class="muted small">{{ s.label }}</div>
+            <div class="stat-value">{{ s.value }}</div>
+            <div class="delta">{{ s.delta }}</div>
+          </div>
+        }
+      </div>
+      <div class="filler muted small">Scroll down ↓ the tour scrolls for you.</div>
+      <div class="chart" tourAnchor="chart">
+        <div class="muted small">Monthly revenue</div>
+        <div class="bars">
+          @for (b of bars; track $index) {
+            <div class="bar" [style.height.%]="(b / 120) * 100" [style.--i]="$index"></div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ examples -->
+  <h2 appReveal class="section-title">Built for real apps</h2>
+  <app-feature-loops />
+
+  <h2 appReveal class="section-title">Examples</h2>
+  <div class="grid">
+    <article appReveal class="card">
+      <div class="card-info">
+        <span class="card-num">01</span>
+        <h3>Interactive steps</h3>
+        <p class="muted">
+          Let users do the thing. Next unlocks from a signal, or the step waits for a DOM event.
+        </p>
+        <div class="mini-form">
+          <input
+            tourAnchor="name"
+            placeholder="Your name"
+            [value]="name()"
+            (input)="name.set($any($event.target).value)"
+            aria-label="Your name"
+          />
+          <label tourAnchor="agree"><input type="checkbox" /> I like tours</label>
+          <button class="btn" type="button" tourAnchor="submit">Submit</button>
+        </div>
+        <button class="btn btn-primary run" type="button" (click)="runInteractive()">Run</button>
+      </div>
+      <div class="card-code"><app-code [code]="snippets.interactive" /></div>
+    </article>
+
+    <article appReveal class="card" tourAnchor="ex-custom">
+      <div class="card-info">
+        <span class="card-num">02</span>
+        <h3>Custom templates</h3>
+        <p class="muted">
+          Per step, per tour, or app-wide with <code>*tourStepTemplate</code>. Typed context.
+        </p>
+        <button class="btn btn-primary run" type="button" (click)="runCustom()">Run</button>
+      </div>
+      <div class="card-code"><app-code [code]="snippets.custom" [lang]="'html'" /></div>
+    </article>
+
+    <article appReveal class="card">
+      <div class="card-info">
+        <span class="card-num">03</span>
+        <h3>Auto-advance</h3>
+        <p class="muted">
+          Feature highlights that play by themselves, with a countdown bar. Click outside to stop.
+        </p>
+        <button class="btn btn-primary run" type="button" (click)="runAuto()">Run</button>
+      </div>
+      <div class="card-code"><app-code [code]="snippets.auto" [lang]="'ts'" /></div>
+    </article>
+
+    <article appReveal class="card">
+      <div class="card-info">
+        <span class="card-num">04</span>
+        <h3>Dynamic &amp; missing targets</h3>
+        <p class="muted">
+          Waits for lazy content. Falls back gracefully when a target never shows up.
+        </p>
+        <div class="late-slot">
+          @if (lateCard()) {
+            <div id="late-card" class="late-card">✨ Lazy-loaded card</div>
+          } @else {
+            <div class="late-placeholder muted small">(appears 1.2 s after you click Run)</div>
+          }
+        </div>
+        <button class="btn btn-primary run" type="button" (click)="runDynamic()">Run</button>
+      </div>
+      <div class="card-code"><app-code [code]="snippets.dynamic" [lang]="'ts'" /></div>
+    </article>
+
+    <article appReveal class="card">
+      <div class="card-info">
+        <span class="card-num">05</span>
+        <h3>Theming</h3>
+        <p class="muted">CSS variables, light / dark / auto. Pick an accent, then run any tour.</p>
+        <div class="swatches" role="radiogroup" aria-label="Accent color">
+          @for (c of site.accents; track c.light) {
+            <button
+              type="button"
+              class="swatch"
+              role="radio"
+              [attr.aria-checked]="site.accent() === c"
+              [attr.aria-label]="c.light"
+              [style.background]="c.light"
+              (click)="site.accent.set(c)"
+            ></button>
+          }
+          <button class="btn" type="button" (click)="site.toggleTheme($event)">
+            {{ site.theme() === 'dark' ? 'Light' : 'Dark' }} mode
+          </button>
+        </div>
+      </div>
+      <div class="card-code"><app-code [code]="snippets.theming" [lang]="'css'" /></div>
+    </article>
+
+    <article appReveal class="card">
+      <div class="card-info">
+        <span class="card-num">06</span>
+        <h3>RTL &amp; i18n</h3>
+        <p class="muted">
+          Placements, arrows and keyboard mirror in right-to-left layouts. All labels translatable.
+        </p>
+        <button class="btn btn-primary run" type="button" (click)="runRtl()">Run in Arabic</button>
+      </div>
+      <div class="card-code"><app-code [code]="snippets.rtl" [lang]="'ts'" /></div>
+    </article>
+
+    <article appReveal class="card">
+      <div class="card-info">
+        <span class="card-num">07</span>
+        <h3>Show once</h3>
+        <p class="muted">
+          <code>startIfNotSeen()</code> remembers completed or skipped tours (localStorage by
+          default, pluggable).
+        </p>
+        <p class="small">
+          Welcome tour:
+          <strong>{{ seen() ? 'seen' : 'not seen yet' }}</strong>
+        </p>
+        <button class="btn run" type="button" (click)="resetWelcome()" [disabled]="!seen()">
+          Forget it
+        </button>
+      </div>
+      <div class="card-code"><app-code [code]="snippets.quick" [lang]="'ts'" /></div>
+    </article>
+
+    <article appReveal class="card">
+      <div class="card-info">
+        <span class="card-num">08</span>
+        <h3>Events &amp; signals</h3>
+        <p class="muted">
+          Typed events for analytics, and signals for templates. Live from this page:
+        </p>
+        <div class="log" role="log" aria-live="off">
+          @for (row of log(); track $index) {
+            <div class="log-row">
+              <span class="muted">{{ row.t }}</span>
+              <span class="tag" [attr.data-type]="row.e.type">{{ row.e.type }}</span>
+              <span>{{ describe(row.e) }}</span>
+            </div>
+          } @empty {
+            <div class="muted small">Run a tour to see events.</div>
+          }
+        </div>
+      </div>
+      <div class="card-code"><app-code [code]="snippets.events" [lang]="'ts'" /></div>
+    </article>
+  </div>
+</main>
+
+<ng-template #custom let-step let-tour="tour" let-index="index" let-total="total">
+  <div class="custom-step">
+    <div class="custom-art" aria-hidden="true">
+      <svg viewBox="0 0 120 60">
+        <circle cx="30" cy="30" r="18" />
+        <rect x="56" y="14" width="48" height="10" rx="5" />
+        <rect x="56" y="34" width="32" height="10" rx="5" />
+      </svg>
+    </div>
+    <h3>{{ step.title }}</h3>
+    <p>{{ step.content }}</p>
+    <div class="custom-actions">
+      <span class="dots">
+        @for (d of range(total); track $index) {
+          <i [class.on]="$index === index"></i>
+        }
+      </span>
+      <button class="btn" type="button" (click)="tour.end()">Close</button>
+      <button class="btn btn-primary" type="button" (click)="tour.next()">
+        {{ index + 1 === total ? 'Finish' : 'Next' }} →
+      </button>
+    </div>
+  </div>
+</ng-template>

@@ -1,0 +1,94 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.code {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  direction: ltr;
+  text-align: left;
+  border: 1px solid rgb(255 255 255 / 0.04);
+}
+.code-title {
+  padding: 8px 14px;
+  font:
+    12px ui-monospace,
+    monospace;
+  color: #8d97a8;
+  border-bottom: 1px solid rgb(255 255 255 / 0.06);
+}
+pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow: auto;
+  max-height: 420px;
+  font:
+    12.5px/1.65 ui-monospace,
+    'SF Mono',
+    'JetBrains Mono',
+    Menlo,
+    monospace;
+}
+.copy {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 0.08);
+  color: #c9d1df;
+  font: 11px system-ui;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 160ms,
+    background 160ms,
+    transform 120ms;
+}
+.code:hover .copy,
+.copy:focus-visible,
+.copy.done {
+  opacity: 1;
+}
+.copy:hover {
+  background: rgb(255 255 255 / 0.16);
+}
+.copy:active {
+  transform: scale(0.95);
+}
+.copy.done {
+  background: color-mix(in srgb, #84bd00 30%, transparent);
+  color: #e3f99c;
+}
+:host ::ng-deep .tk-k {
+  color: #c3e88d;
+  font-weight: 500;
+}
+:host ::ng-deep .tk-s {
+  color: #e3f99c;
+}
+:host ::ng-deep .tk-c {
+  color: #6b7689;
+  font-style: italic;
+}
+:host ::ng-deep .tk-n {
+  color: #f5b971;
+}
+:host ::ng-deep .tk-t {
+  color: #84bd00;
+}
+:host ::ng-deep .tk-f {
+  color: #9ccfd8;
+}
+:host ::ng-deep .tk-v {
+  color: #d4b8ff;
+}
+@media (hover: none) {
+  .copy {
+    opacity: 1;
+  }
+}

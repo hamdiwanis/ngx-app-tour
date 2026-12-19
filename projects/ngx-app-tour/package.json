@@ -1,17 +1,38 @@
 {
   "name": "ngx-app-tour",
-  "version": "1.2.0",
-  "repository": "https://github.com/hamdiwanis/ngx-app-tour.git",
-  "author": "Hamdi wanis <hamdiwanis@hotmail.com>",
+  "version": "2.0.0",
+  "description": "Product tours, onboarding and feature walkthroughs for Angular. Animated spotlight, zero dependencies, signals, standalone, SSR-safe, accessible, RTL.",
+  "keywords": [
+    "angular",
+    "tour",
+    "product-tour",
+    "onboarding",
+    "walkthrough",
+    "guided-tour",
+    "spotlight",
+    "intro",
+    "showcase",
+    "signals"
+  ],
+  "author": "Hamdi Wanis <hamdiwanis@hotmail.com>",
   "license": "MIT",
-  "dependencies": {
-    "withinviewport": "^2.0.0"
+  "homepage": "https://hamdiwanis.github.io/ngx-app-tour/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hamdiwanis/ngx-app-tour.git"
   },
+  "bugs": "https://github.com/hamdiwanis/ngx-app-tour/issues",
   "peerDependencies": {
-    "@angular/common": "^7.0.0",
-    "@angular/cdk": "^7.0.0",
-    "@angular/core": "^7.0.0",
-    "@angular/router": "^7.0.0",
-    "rxjs": "^6.0.0"
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/router": "^22.0.0",
+    "rxjs": "^7.4.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/public-api.ts"
   }
 }

@@ -1,0 +1,427 @@
+:host {
+  --t: 10s;
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 44 / 30;
+  container-type: inline-size;
+}
+.win {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow:
+    0 30px 80px -30px color-mix(in srgb, var(--accent) 45%, transparent),
+    0 12px 30px -18px rgb(0 0 0 / 0.35);
+}
+.win > * {
+  position: absolute;
+}
+
+/* ---------------------------------------------------------------- the app */
+.titlebar {
+  inset: 0 0 auto;
+  height: 8.7%;
+  display: flex;
+  align-items: center;
+  gap: 1.2cqi;
+  padding-inline: 3cqi;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.titlebar i {
+  width: 1.8cqi;
+  height: 1.8cqi;
+  border-radius: 50%;
+  background: var(--line);
+}
+.side {
+  left: 0;
+  top: 8.7%;
+  bottom: 0;
+  width: 21%;
+  display: flex;
+  flex-direction: column;
+  gap: 2.2cqi;
+  padding: 3.5cqi 3cqi;
+  border-inline-end: 1px solid var(--line);
+}
+.side .logo {
+  width: 6cqi;
+  height: 6cqi;
+  margin-bottom: 1cqi;
+  border-radius: 1.6cqi;
+  background: linear-gradient(135deg, #84bd00, #628200);
+}
+.side span {
+  height: 1.6cqi;
+  width: 80%;
+  border-radius: 1cqi;
+  background: var(--line);
+}
+.side span.on {
+  width: 95%;
+  background: color-mix(in srgb, var(--accent) 35%, var(--line));
+}
+.search {
+  left: 25%;
+  top: 14%;
+  width: 48%;
+  height: 9%;
+  border: 1px solid var(--line);
+  border-radius: 1.8cqi;
+  background: var(--bg);
+}
+.search em,
+.stat em,
+.pop em,
+.pop strong {
+  display: block;
+  height: 1.5cqi;
+  border-radius: 1cqi;
+  background: var(--line);
+}
+.search em {
+  width: 40%;
+  margin: 2.4cqi 2.6cqi;
+}
+.cta {
+  left: 77%;
+  top: 14%;
+  width: 20%;
+  height: 9%;
+  display: grid;
+  place-items: center;
+  border-radius: 1.8cqi;
+  font-size: 2.8cqi;
+  font-weight: 650;
+  color: var(--on-accent);
+  background: var(--accent);
+}
+.cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 var(--accent);
+  animation: ripple var(--t) infinite;
+}
+.stat {
+  top: 28%;
+  width: 22.6%;
+  height: 17%;
+  padding: 2.4cqi;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 2cqi;
+}
+.stat em {
+  width: 50%;
+}
+.stat strong {
+  display: block;
+  width: 70%;
+  height: 3.4cqi;
+  margin-top: 2cqi;
+  border-radius: 1cqi;
+  background: color-mix(in srgb, var(--fg) 75%, transparent);
+}
+.chart {
+  left: 25%;
+  top: 50%;
+  width: 72%;
+  height: 43%;
+  display: flex;
+  align-items: flex-end;
+  gap: 1.6cqi;
+  padding: 3cqi;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 2cqi;
+}
+.chart span {
+  flex: 1;
+  border-radius: 0.8cqi 0.8cqi 0.2cqi 0.2cqi;
+  background: linear-gradient(to top, color-mix(in srgb, var(--accent) 55%, transparent), #84bd00);
+  transform-origin: bottom;
+  animation: bars var(--t) var(--ease) infinite;
+  animation-delay: calc(var(--i) * 40ms);
+}
+
+/* ---------------------------------------------------------------- the tour */
+.spot {
+  z-index: 2;
+  border-radius: 2.4cqi;
+  box-shadow:
+    0 0 0 0.5cqi color-mix(in srgb, #84bd00 70%, transparent),
+    0 0 0 200cqi rgb(10 16 0 / 0.5);
+  animation: spot var(--t) var(--ease) infinite;
+}
+.pop {
+  z-index: 3;
+  width: 38%;
+  padding: 2.6cqi;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 2.4cqi;
+  background: var(--surface);
+  box-shadow: 0 2cqi 6cqi -1cqi rgb(0 0 0 / 0.45);
+  animation: pop var(--t) var(--ease) infinite;
+}
+.pop-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.7cqi;
+  background: var(--accent);
+  transform-origin: left;
+  animation: progress var(--t) var(--ease) infinite;
+}
+.pop-body {
+  display: grid;
+  gap: 1.4cqi;
+  animation: swap calc(var(--t) / 4) infinite;
+}
+.pop strong {
+  width: 55%;
+  height: 2.2cqi;
+  background: color-mix(in srgb, var(--fg) 75%, transparent);
+}
+.pop em.short {
+  width: 65%;
+}
+.pop-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2.6cqi;
+}
+.dots {
+  display: flex;
+  gap: 0.9cqi;
+}
+.dots i {
+  width: 1.3cqi;
+  height: 1.3cqi;
+  border-radius: 1cqi;
+  background: var(--line);
+  animation: dot var(--t) infinite;
+  animation-delay: calc((var(--i) * 2.5s) - var(--t));
+}
+.pop-foot b {
+  width: 9cqi;
+  height: 4cqi;
+  border-radius: 1.2cqi;
+  background: var(--accent);
+}
+.cursor {
+  z-index: 4;
+  width: 5cqi;
+  height: 5cqi;
+  animation: cursor var(--t) var(--ease) infinite;
+}
+.cursor svg {
+  width: 100%;
+  height: 100%;
+  fill: #fff;
+  stroke: #1b1f27;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.4));
+}
+
+/* ---------------------------------------------------------------- timeline
+   Four steps of 25 %: search, the New button (waits for the click), a stat,
+   the chart. Each move takes the last 3 % of a step. */
+@keyframes spot {
+  0%,
+  22% {
+    left: 23.5%;
+    top: 12%;
+    width: 51%;
+    height: 13%;
+  }
+  25%,
+  47% {
+    left: 75.5%;
+    top: 12%;
+    width: 23%;
+    height: 13%;
+  }
+  50%,
+  72% {
+    left: 47.9%;
+    top: 26%;
+    width: 25.6%;
+    height: 21%;
+  }
+  75%,
+  97% {
+    left: 23.5%;
+    top: 48%;
+    width: 75%;
+    height: 47%;
+  }
+  100% {
+    left: 23.5%;
+    top: 12%;
+    width: 51%;
+    height: 13%;
+  }
+}
+@keyframes pop {
+  0%,
+  22% {
+    left: 25%;
+    top: 28%;
+  }
+  25%,
+  47% {
+    left: 59%;
+    top: 28%;
+  }
+  50%,
+  72% {
+    left: 42%;
+    top: 50%;
+  }
+  75%,
+  97% {
+    left: 36%;
+    top: 15%;
+  }
+  100% {
+    left: 25%;
+    top: 28%;
+  }
+}
+@keyframes progress {
+  0%,
+  22% {
+    scale: 0.25 1;
+  }
+  25%,
+  47% {
+    scale: 0.5 1;
+  }
+  50%,
+  72% {
+    scale: 0.75 1;
+  }
+  75%,
+  97% {
+    scale: 1 1;
+  }
+  100% {
+    scale: 0.25 1;
+  }
+}
+@keyframes swap {
+  0% {
+    opacity: 0;
+    translate: 0 1cqi;
+  }
+  12%,
+  86% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes dot {
+  0%,
+  24% {
+    width: 3.4cqi;
+    background: var(--accent);
+  }
+  25%,
+  100% {
+    width: 1.3cqi;
+    background: var(--line);
+  }
+}
+@keyframes cursor {
+  0%,
+  26% {
+    left: 70%;
+    top: 92%;
+    opacity: 0;
+    scale: 1;
+  }
+  30% {
+    opacity: 1;
+  }
+  39% {
+    left: 87%;
+    top: 17%;
+    scale: 1;
+  }
+  41% {
+    scale: 0.8;
+  }
+  43% {
+    scale: 1;
+    opacity: 1;
+  }
+  48%,
+  100% {
+    left: 87%;
+    top: 17%;
+    opacity: 0;
+  }
+}
+@keyframes ripple {
+  0%,
+  40% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, #84bd00 80%, transparent);
+  }
+  48%,
+  100% {
+    box-shadow: 0 0 0 3cqi transparent;
+  }
+}
+@keyframes bars {
+  0%,
+  72% {
+    scale: 1 0.55;
+  }
+  82%,
+  95% {
+    scale: 1 1;
+  }
+  100% {
+    scale: 1 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+  .spot {
+    left: 23.5%;
+    top: 12%;
+    width: 51%;
+    height: 13%;
+  }
+  .pop {
+    left: 25%;
+    top: 28%;
+  }
+  .pop-bar {
+    scale: 0.25 1;
+  }
+  .cursor {
+    display: none;
+  }
+  .dots i:first-child {
+    width: 3.4cqi;
+    background: var(--accent);
+  }
+}

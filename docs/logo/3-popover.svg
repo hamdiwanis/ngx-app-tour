@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ngx-app-tour">
+  <!-- popover bubble pointing down at a highlighted target -->
+  <path d="M96 64h320a48 48 0 0 1 48 48v152a48 48 0 0 1-48 48H292l-36 44-36-44H96a48 48 0 0 1-48-48V112a48 48 0 0 1 48-48Z" fill="#84bd00"/>
+  <rect x="96" y="112" width="200" height="28" rx="14" fill="#314a00"/>
+  <rect x="96" y="164" width="300" height="20" rx="10" fill="#628200"/>
+  <rect x="96" y="204" width="240" height="20" rx="10" fill="#628200"/>
+  <circle cx="404" cy="252" r="22" fill="#e3f99c"/>
+  <!-- target with pulse rings -->
+  <circle cx="256" cy="428" r="28" fill="#628200"/>
+  <circle cx="256" cy="428" r="48" fill="none" stroke="#84bd00" stroke-width="10" opacity=".6"/>
+  <circle cx="256" cy="428" r="68" fill="none" stroke="#84bd00" stroke-width="6" opacity=".25"/>
+</svg>

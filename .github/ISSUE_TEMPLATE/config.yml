@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://hamdiwanis.github.io/ngx-app-tour/
+    about: Guides, live examples and the API reference.
+  - name: Security vulnerability
+    url: https://github.com/hamdiwanis/ngx-app-tour/security/advisories/new
+    about: Please report security problems privately.
