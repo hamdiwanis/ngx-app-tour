@@ -4,13 +4,12 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./home/home').then((m) => m.Home),
-    title: 'ngx-app-tour · Product tours for Angular',
+    title: 'ngx-app-tour playground',
   },
-  { path: 'docs', redirectTo: 'docs/getting-started', pathMatch: 'full' },
   {
-    path: 'docs/:section',
-    loadComponent: () => import('./docs/docs').then((m) => m.Docs),
-    title: 'ngx-app-tour docs',
+    path: 'embed/:id',
+    loadComponent: () => import('./embed/embed').then((m) => m.Embed),
+    title: 'ngx-app-tour example',
   },
   { path: '**', redirectTo: '' },
 ];

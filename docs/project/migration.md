@@ -10,7 +10,7 @@
    - "node_modules/ngx-app-tour/styles/styles.css",
    ```
 3. **Remove `@angular/cdk`** if you only installed it for this library. 2.0 has no dependencies beyond Angular.
-4. **Popover markup changed.** 1.x used ng-zorro `ant-popover` classes. If you styled those, move to the `--ngx-tour-*` CSS variables or the `.ngx-tour-*` classes (see README › Theming).
+4. **Popover markup changed.** 1.x used ng-zorro `ant-popover` classes. If you styled those, move to the `--ngx-tour-*` CSS variables or the `.ngx-tour-*` classes (see [Theming](/guide/theming)).
 
 ## Recommended
 

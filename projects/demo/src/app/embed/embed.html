@@ -1,0 +1,134 @@
+<div class="embed">
+  <div class="stage">
+    @switch (id()) {
+      @case ('quick') {
+        <div class="mock-bar">
+          <input tourAnchor="d-search" placeholder="Search…" aria-label="Search (demo)" />
+          <button class="btn btn-primary btn-sm" type="button" tourAnchor="d-create">
+            New report
+          </button>
+        </div>
+      }
+      @case ('targets') {
+        <div class="late-slot">
+          @if (late()) {
+            <div id="d-late" class="late-card">✨ Lazy-loaded box</div>
+          } @else {
+            <div class="late-placeholder">appears 1 s after Run</div>
+          }
+        </div>
+      }
+      @case ('placement') {
+        <div class="place">
+          <div class="place-grid" role="radiogroup" aria-label="Placement">
+            @for (pl of placements; track pl) {
+              <button
+                type="button"
+                role="radio"
+                [attr.aria-checked]="placement() === pl"
+                (click)="placement.set(pl)"
+              >
+                {{ pl }}
+              </button>
+            }
+          </div>
+          <div class="place-target" tourAnchor="d-place">target</div>
+        </div>
+      }
+      @case ('interactive') {
+        <div class="mini-form">
+          <input
+            tourAnchor="d-name"
+            placeholder="Your name"
+            [value]="name()"
+            (input)="name.set($any($event.target).value)"
+            aria-label="Your name"
+          />
+          <label tourAnchor="d-agree"><input type="checkbox" /> I like tours</label>
+          <button class="btn btn-sm" type="button" tourAnchor="d-submit">Submit</button>
+        </div>
+      }
+      @case ('template') {
+        <div class="tpl-target" tourAnchor="d-tpl">A card with a custom popover</div>
+      }
+      @case ('theme') {
+        <div class="swatches" tourAnchor="d-swatches" role="radiogroup" aria-label="Accent color">
+          @for (c of site.accents; track c.light) {
+            <button
+              type="button"
+              class="swatch"
+              role="radio"
+              [attr.aria-checked]="site.accent() === c"
+              [attr.aria-label]="c.light"
+              [style.background]="c.light"
+              (click)="site.accent.set(c)"
+            ></button>
+          }
+          <button
+            class="btn btn-sm"
+            tourAnchor="d-themebtn"
+            type="button"
+            (click)="site.toggleTheme($event)"
+          >
+            {{ site.theme() === 'dark' ? 'Light' : 'Dark' }} mode
+          </button>
+        </div>
+      }
+      @case ('rtl') {
+        <div class="mock-bar">
+          <span class="pill" tourAnchor="d-rtl-a">الأول</span>
+          <span class="pill" tourAnchor="d-rtl-b">الثاني</span>
+        </div>
+      }
+      @case ('events') {
+        <div class="log" tourAnchor="d-log" role="log">
+          @for (row of log(); track $index) {
+            <div class="log-row">
+              <span class="muted">{{ row.t }}</span>
+              <span class="tag" [attr.data-type]="row.e.type">{{ row.e.type }}</span>
+              <span>{{ describe(row.e) }}</span>
+            </div>
+          } @empty {
+            <div class="muted small">Run to see events.</div>
+          }
+        </div>
+      }
+      @case ('once') {
+        <div class="mock-bar" tourAnchor="d-once">
+          <span
+            >Status: <strong>{{ seen() ? 'seen, won’t run again' : 'not seen yet' }}</strong></span
+          >
+          <button class="btn btn-sm" type="button" (click)="resetOnce()" [disabled]="!seen()">
+            reset()
+          </button>
+        </div>
+      }
+    }
+  </div>
+  <button class="btn btn-primary run" type="button" (click)="run(id())">▶ Run</button>
+</div>
+
+<ng-template #custom let-step let-tour="tour" let-index="index" let-total="total">
+  <div class="custom-step">
+    <div class="custom-art" aria-hidden="true">
+      <svg viewBox="0 0 120 60">
+        <circle cx="30" cy="30" r="18" />
+        <rect x="56" y="14" width="48" height="10" rx="5" />
+        <rect x="56" y="34" width="32" height="10" rx="5" />
+      </svg>
+    </div>
+    <h3>{{ step.title }}</h3>
+    <p>{{ step.content }}</p>
+    <div class="custom-actions">
+      <span class="dots">
+        @for (d of range(total); track $index) {
+          <i [class.on]="$index === index"></i>
+        }
+      </span>
+      <button class="btn btn-sm" type="button" (click)="tour.end()">Close</button>
+      <button class="btn btn-primary btn-sm" type="button" (click)="tour.next()">
+        {{ index + 1 === total ? 'Finish' : 'Next' }} →
+      </button>
+    </div>
+  </div>
+</ng-template>

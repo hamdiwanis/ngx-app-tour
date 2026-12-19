@@ -2,7 +2,7 @@
 
 ## 2.0.0
 
-Rewritten for current Angular. See [docs/MIGRATION.md](docs/MIGRATION.md) to upgrade.
+Rewritten for current Angular. See [Upgrading from 1.x](https://hamdiwanis.github.io/ngx-app-tour/project/migration) to upgrade.
 
 ### New
 
@@ -10,6 +10,7 @@ Rewritten for current Angular. See [docs/MIGRATION.md](docs/MIGRATION.md) to upg
 - Animated SVG spotlight that morphs between steps and follows its target through scrolling, resizing and layout shifts. Padding, radius or circle, pulse ring.
 - Popover that flips and shifts to stay on screen; bottom sheet on small screens.
 - Default popover with title, close button, progress bar and “2 of 5”, Skip / Back / Next / Done.
+- New documentation site (VitePress) with live examples, and a playground app.
 - Motion: the popover glides between steps while its content cross-fades, the overlay fades out when the tour ends; all reduced under `prefers-reduced-motion`.
 - Targets by `anchorId`, CSS selector, element or function; waits for lazy content; `missingTarget` fallback; centered steps.
 - `canAdvance`, `nextOn` with several events, `duration` auto-advance with countdown bar.

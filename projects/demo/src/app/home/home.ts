@@ -1,7 +1,6 @@
 import { Component, DestroyRef, inject, signal, TemplateRef, viewChild } from '@angular/core';
 import { TourAnchorDirective, TourEvent, TourService, TourStep } from 'ngx-app-tour';
 import { SNIPPETS } from './snippets';
-import { RouterLink } from '@angular/router';
 import { FeatureLoops } from './feature-loops';
 import { HeroScene } from './hero-scene';
 import { CodeBlock } from '../shared/code-block';
@@ -10,7 +9,7 @@ import { Site } from '../shared/site';
 
 @Component({
   selector: 'app-home',
-  imports: [TourAnchorDirective, CodeBlock, Reveal, RouterLink, HeroScene, FeatureLoops],
+  imports: [TourAnchorDirective, CodeBlock, Reveal, HeroScene, FeatureLoops],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

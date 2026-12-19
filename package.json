@@ -9,7 +9,9 @@
     "build:lib": "ng build ngx-app-tour && cp README.md LICENSE CHANGELOG.md dist/ngx-app-tour/",
     "build:demo": "ng build demo",
     "format": "prettier --write \"projects/**/*.{ts,html,css}\" \"*.md\" \"docs/*.md\"",
-    "release": "npm run test && npm run build:lib && cd dist/ngx-app-tour && npm publish"
+    "release": "npm run test && npm run build:lib && cd dist/ngx-app-tour && npm publish",
+    "docs:dev": "npm --prefix docs run dev",
+    "docs:build": "npm --prefix docs run build"
   },
   "private": true,
   "packageManager": "npm@11.21.3",
