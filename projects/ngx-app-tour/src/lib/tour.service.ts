@@ -101,6 +101,7 @@ export class TourService<S extends TourStep = TourStep> implements TourControls,
   private readonly anchors = new Map<string, Element[]>();
   private readonly tours = new Map<string, { steps: readonly S[]; options?: TourOptions }>();
   private overlayRef: ComponentRef<TourOverlayComponent> | null = null;
+  private leavingRef: ComponentRef<TourOverlayComponent> | null = null;
   private transition = 0;
   /** Index being moved to while `transitioning`, so quick Next/Back presses chain from it. */
   private pending = -1;
@@ -534,6 +535,8 @@ export class TourService<S extends TourStep = TourStep> implements TourControls,
 
   private mountOverlay(): void {
     if (this.overlayRef) return;
+    // A new tour while the last one is still fading out: drop the old overlay now.
+    if (this.leavingRef) this.destroyOverlay(this.leavingRef);
     const ref = createComponent(TourOverlayComponent, { environmentInjector: this.injector });
     this.appRef.attachView(ref.hostView);
     this.doc.body.appendChild(ref.location.nativeElement);
@@ -541,10 +544,18 @@ export class TourService<S extends TourStep = TourStep> implements TourControls,
   }
 
   private unmountOverlay(): void {
-    if (!this.overlayRef) return;
-    this.appRef.detachView(this.overlayRef.hostView);
-    this.overlayRef.destroy();
+    const ref = this.overlayRef;
+    if (!ref) return;
     this.overlayRef = null;
+    this.leavingRef = ref;
+    void ref.instance.leave().then(() => this.destroyOverlay(ref));
+  }
+
+  private destroyOverlay(ref: ComponentRef<TourOverlayComponent>): void {
+    if (ref.hostView.destroyed) return;
+    this.appRef.detachView(ref.hostView);
+    ref.destroy();
+    if (this.leavingRef === ref) this.leavingRef = null;
   }
 
   private listenKeyboard(): void {

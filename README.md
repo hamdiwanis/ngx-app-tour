@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://hamdiwanis.github.io/ngx-app-tour/"><strong>Live demo</strong></a> ·
+  <a href="https://hamdiwanis.github.io/ngx-app-tour/docs"><strong>Docs</strong></a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#api">API</a> ·
   <a href="https://github.com/hamdiwanis/ngx-app-tour/blob/master/docs/MIGRATION.md">Upgrading from 1.x</a>

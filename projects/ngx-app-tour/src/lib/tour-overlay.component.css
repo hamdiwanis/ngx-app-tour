@@ -67,6 +67,16 @@
   display: none;
 }
 
+/* Fade everything out when the tour ends. */
+.ngx-tour-root.ngx-tour-leaving {
+  opacity: 0;
+  transition: opacity 200ms ease-in;
+}
+
+.ngx-tour-root.ngx-tour-leaving * {
+  pointer-events: none !important;
+}
+
 /* ------------------------------------------------------------ backdrop */
 
 .ngx-tour-backdrop {
@@ -81,6 +91,7 @@
 
 .ngx-tour-backdrop path {
   fill: var(--_backdrop);
+  transition: fill 300ms ease;
   pointer-events: visiblePainted;
 }
 
@@ -130,10 +141,38 @@
   animation: ngx-tour-enter 220ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 
-.ngx-tour-popover.ngx-tour-busy {
-  opacity: 0 !important;
-  transition: opacity 120ms;
-  animation: none;
+.ngx-tour-body {
+  animation: ngx-tour-content-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: opacity 160ms ease;
+}
+
+/* Moving between steps: keep the box, fade its content and block clicks. */
+.ngx-tour-busy .ngx-tour-body {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.ngx-tour-bar {
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 14px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: color-mix(in srgb, var(--_accent) 14%, transparent);
+  overflow: hidden;
+}
+
+.ngx-tour-bar i {
+  display: block;
+  height: 100%;
+  background: var(--_accent);
+  transform-origin: left;
+  transition: transform 380ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+[dir='rtl'] .ngx-tour-bar i {
+  transform-origin: right;
 }
 
 .ngx-tour-popover:focus-visible {
@@ -236,6 +275,10 @@
 }
 
 .ngx-tour-close {
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    transform 120ms ease;
   flex: none;
   display: grid;
   place-items: center;
@@ -314,8 +357,17 @@
   font-weight: 500;
   cursor: pointer;
   transition:
-    background 120ms,
-    opacity 120ms;
+    background 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    opacity 160ms ease,
+    transform 120ms ease;
+}
+
+.ngx-tour-btn:active:not(:disabled),
+.ngx-tour-close:active {
+  transform: scale(0.96);
 }
 
 .ngx-tour-btn:hover:not(:disabled) {
@@ -346,6 +398,12 @@
 
 .ngx-tour-btn-primary:hover:not(:disabled) {
   background: color-mix(in srgb, var(--_accent) 88%, black);
+  box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--_accent) 60%, transparent);
+}
+
+/* Last step: the primary button settles into a "done" state. */
+.ngx-tour-btn-done {
+  animation: ngx-tour-done-pop 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .ngx-tour-timer {
@@ -381,6 +439,25 @@
   }
   to {
     opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes ngx-tour-content-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+@keyframes ngx-tour-done-pop {
+  0% {
+    scale: 0.9;
+  }
+  60% {
+    scale: 1.04;
+  }
+  100% {
     scale: 1;
   }
 }

@@ -1,24 +1,3 @@
-<header class="topbar">
-  <a class="brand" href="./">
-    <img src="logo.png" alt="" width="28" height="28" />
-    <span>ngx-app-tour</span>
-    <span class="chip">v2</span>
-  </a>
-  <nav class="links">
-    <a href="https://github.com/hamdiwanis/ngx-app-tour#readme">Docs</a>
-    <a href="https://github.com/hamdiwanis/ngx-app-tour">GitHub</a>
-    <a href="https://www.npmjs.com/package/ngx-app-tour">npm</a>
-    <button
-      class="icon-btn"
-      type="button"
-      (click)="toggleTheme()"
-      [attr.aria-label]="theme() === 'dark' ? 'Light theme' : 'Dark theme'"
-    >
-      {{ theme() === 'dark' ? '☀︎' : '☾' }}
-    </button>
-  </nav>
-</header>
-
 <main>
   <section class="hero">
     <h1>Product tours for Angular,<br /><span class="grad">done properly.</span></h1>
@@ -30,26 +9,27 @@
       <button class="btn btn-primary" type="button" (click)="startWelcome()">
         ▶ Take the tour
       </button>
+      <a class="btn" routerLink="/docs">Read the docs →</a>
       <button class="btn install" type="button" (click)="copy('install', snippets.install)">
         <code>{{ snippets.install }}</code>
         <span class="muted">{{ copied() === 'install' ? 'Copied' : 'Copy' }}</span>
       </button>
     </div>
     <ul class="features">
-      <li>0 dependencies</li>
-      <li>Morphing spotlight</li>
-      <li>Auto flip &amp; shift</li>
-      <li>Wait for click / input</li>
-      <li>Async hooks</li>
-      <li>Remembers seen tours</li>
-      <li>Keyboard &amp; screen readers</li>
-      <li>Dark mode &amp; RTL</li>
-      <li>Mobile bottom sheet</li>
+      <li style="--i: 1">0 dependencies</li>
+      <li style="--i: 2">Morphing spotlight</li>
+      <li style="--i: 3">Auto flip &amp; shift</li>
+      <li style="--i: 4">Wait for click / input</li>
+      <li style="--i: 5">Async hooks</li>
+      <li style="--i: 6">Remembers seen tours</li>
+      <li style="--i: 7">Keyboard &amp; screen readers</li>
+      <li style="--i: 8">Dark mode &amp; RTL</li>
+      <li style="--i: 9">Mobile bottom sheet</li>
     </ul>
   </section>
 
   <!-- ------------------------------------------------------------ mock app -->
-  <section class="frame" aria-label="Demo app">
+  <section appReveal class="frame" aria-label="Demo app">
     <aside class="side" tourAnchor="nav">
       <div class="side-logo">◆ Acme</div>
       @for (
@@ -85,7 +65,7 @@
         <div class="muted small">Monthly revenue</div>
         <div class="bars">
           @for (b of bars; track $index) {
-            <div class="bar" [style.height.%]="(b / 120) * 100"></div>
+            <div class="bar" [style.height.%]="(b / 120) * 100" [style.--i]="$index"></div>
           }
         </div>
       </div>
@@ -93,9 +73,9 @@
   </section>
 
   <!-- ------------------------------------------------------------ examples -->
-  <h2 class="section-title">Examples</h2>
+  <h2 appReveal class="section-title">Examples</h2>
   <div class="grid">
-    <article class="card">
+    <article appReveal class="card">
       <h3>Interactive steps</h3>
       <p class="muted">
         Let users do the thing. Next unlocks from a signal, or the step waits for a DOM event.
@@ -112,30 +92,28 @@
         <button class="btn" type="button" tourAnchor="submit">Submit</button>
       </div>
       <button class="btn btn-primary run" type="button" (click)="runInteractive()">Run</button>
-      <ng-container
-        *ngTemplateOutlet="code; context: { id: 'interactive', text: snippets.interactive }"
-      />
+      <app-code [code]="snippets.interactive" />
     </article>
 
-    <article class="card" tourAnchor="ex-custom">
+    <article appReveal class="card" tourAnchor="ex-custom">
       <h3>Custom templates</h3>
       <p class="muted">
         Per step, per tour, or app-wide with <code>*tourStepTemplate</code>. Typed context.
       </p>
       <button class="btn btn-primary run" type="button" (click)="runCustom()">Run</button>
-      <ng-container *ngTemplateOutlet="code; context: { id: 'custom', text: snippets.custom }" />
+      <app-code [code]="snippets.custom" [lang]="'html'" />
     </article>
 
-    <article class="card">
+    <article appReveal class="card">
       <h3>Auto-advance</h3>
       <p class="muted">
         Feature highlights that play by themselves, with a countdown bar. Click outside to stop.
       </p>
       <button class="btn btn-primary run" type="button" (click)="runAuto()">Run</button>
-      <ng-container *ngTemplateOutlet="code; context: { id: 'auto', text: snippets.auto }" />
+      <app-code [code]="snippets.auto" [lang]="'ts'" />
     </article>
 
-    <article class="card">
+    <article appReveal class="card">
       <h3>Dynamic &amp; missing targets</h3>
       <p class="muted">
         Waits for lazy content. Falls back gracefully when a target never shows up.
@@ -148,41 +126,41 @@
         }
       </div>
       <button class="btn btn-primary run" type="button" (click)="runDynamic()">Run</button>
-      <ng-container *ngTemplateOutlet="code; context: { id: 'dynamic', text: snippets.dynamic }" />
+      <app-code [code]="snippets.dynamic" [lang]="'ts'" />
     </article>
 
-    <article class="card">
+    <article appReveal class="card">
       <h3>Theming</h3>
       <p class="muted">CSS variables, light / dark / auto. Pick an accent, then run any tour.</p>
       <div class="swatches" role="radiogroup" aria-label="Accent color">
-        @for (c of accents; track c.light) {
+        @for (c of site.accents; track c.light) {
           <button
             type="button"
             class="swatch"
             role="radio"
-            [attr.aria-checked]="accent() === c"
+            [attr.aria-checked]="site.accent() === c"
             [attr.aria-label]="c.light"
             [style.background]="c.light"
-            (click)="accent.set(c)"
+            (click)="site.accent.set(c)"
           ></button>
         }
-        <button class="btn" type="button" (click)="toggleTheme()">
-          {{ theme() === 'dark' ? 'Light' : 'Dark' }} mode
+        <button class="btn" type="button" (click)="site.toggleTheme($event)">
+          {{ site.theme() === 'dark' ? 'Light' : 'Dark' }} mode
         </button>
       </div>
-      <ng-container *ngTemplateOutlet="code; context: { id: 'theming', text: snippets.theming }" />
+      <app-code [code]="snippets.theming" [lang]="'css'" />
     </article>
 
-    <article class="card">
+    <article appReveal class="card">
       <h3>RTL &amp; i18n</h3>
       <p class="muted">
         Placements, arrows and keyboard mirror in right-to-left layouts. All labels translatable.
       </p>
       <button class="btn btn-primary run" type="button" (click)="runRtl()">Run in Arabic</button>
-      <ng-container *ngTemplateOutlet="code; context: { id: 'rtl', text: snippets.rtl }" />
+      <app-code [code]="snippets.rtl" [lang]="'ts'" />
     </article>
 
-    <article class="card">
+    <article appReveal class="card">
       <h3>Show once</h3>
       <p class="muted">
         <code>startIfNotSeen()</code> remembers completed or skipped tours (localStorage by default,
@@ -195,7 +173,7 @@
       <button class="btn run" type="button" (click)="resetWelcome()" [disabled]="!seen()">
         Forget it
       </button>
-      <ng-container *ngTemplateOutlet="code; context: { id: 'quick', text: snippets.quick }" />
+      <app-code [code]="snippets.quick" [lang]="'ts'" />
     </article>
 
     <article class="card wide">
@@ -214,26 +192,10 @@
           <div class="muted small">Run a tour to see events.</div>
         }
       </div>
-      <ng-container *ngTemplateOutlet="code; context: { id: 'events', text: snippets.events }" />
+      <app-code [code]="snippets.events" [lang]="'ts'" />
     </article>
   </div>
 </main>
-
-<footer class="footer muted small">
-  MIT · Built by <a href="https://github.com/hamdiwanis">Hamdi Wanis</a> ·
-  <a href="https://github.com/hamdiwanis/ngx-app-tour/issues">Report an issue</a>
-</footer>
-
-<div class="status-pill" aria-live="polite">tour: {{ status() }}</div>
-
-<ng-template #code let-id="id" let-text="text">
-  <div class="code">
-    <button class="copy" type="button" (click)="copy(id, text)">
-      {{ copied() === id ? 'Copied' : 'Copy' }}
-    </button>
-    <pre><code>{{ text }}</code></pre>
-  </div>
-</ng-template>
 
 <ng-template #custom let-step let-tour="tour" let-index="index" let-total="total">
   <div class="custom-step">

@@ -20,7 +20,8 @@ import { computePosition, lerpRect, padRect, Rect, spotlightPath } from './posit
 import { TourService } from './tour.service';
 import { TourStep, TourStepContext } from './types';
 
-const MORPH_MS = 320;
+const MORPH_MS = 380;
+const LEAVE_MS = 200;
 const DEFAULT_PADDING = 6;
 const DEFAULT_RADIUS = 8;
 const DEFAULT_OFFSET = 12;
@@ -41,7 +42,8 @@ const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 
     class: 'ngx-tour-root',
     '[attr.data-theme]': 'tour.options().theme',
     '[attr.dir]': 'rtl() ? "rtl" : "ltr"',
-    '[class.ngx-tour-hidden]': 'tour.status() !== "running"',
+    '[class.ngx-tour-hidden]': 'tour.status() === "paused" || (!view() && !leaving())',
+    '[class.ngx-tour-leaving]': 'leaving()',
     '[class.ngx-tour-interactive]': 'interactive()',
   },
   template: `
@@ -62,99 +64,115 @@ const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 
       ></div>
     }
 
-    @if (ctx(); as c) {
-      @for (k of [c.index]; track k) {
-        <div
-          #popover
-          class="ngx-tour-popover"
-          role="dialog"
-          tabindex="-1"
-          [attr.aria-modal]="!interactive()"
-          [attr.aria-labelledby]="titleIsText() ? id + '-title' : null"
-          [attr.aria-describedby]="id + '-content'"
-          [class]="c.step.popoverClass ?? ''"
-          [class.ngx-tour-sheet]="sheet()"
-          [class.ngx-tour-busy]="tour.transitioning()"
-          [class.ngx-tour-nudge]="nudge()"
-        >
-          <div class="ngx-tour-arrow" aria-hidden="true"></div>
-          @if (c.step.stepTemplate || tour.defaultTemplate(); as tpl) {
-            <div [id]="id + '-content'">
-              <ng-container *ngTemplateOutlet="tpl; context: c" />
-            </div>
-          } @else {
-            <header class="ngx-tour-header">
-              @if (c.step.title) {
-                <h2 class="ngx-tour-title" [id]="id + '-title'">
-                  @if (asTemplate(c.step.title); as t) {
-                    <ng-container *ngTemplateOutlet="t; context: c" />
-                  } @else {
-                    {{ c.step.title }}
-                  }
-                </h2>
+    @if (view(); as c) {
+      <div
+        #popover
+        class="ngx-tour-popover"
+        role="dialog"
+        tabindex="-1"
+        [attr.aria-modal]="!interactive()"
+        [attr.aria-labelledby]="titleIsText() ? id + '-title' : null"
+        [attr.aria-describedby]="id + '-content'"
+        [attr.aria-busy]="tour.transitioning()"
+        [class]="c.step.popoverClass ?? ''"
+        [class.ngx-tour-sheet]="sheet()"
+        [class.ngx-tour-busy]="tour.transitioning()"
+        [class.ngx-tour-nudge]="nudge()"
+      >
+        <div class="ngx-tour-arrow" aria-hidden="true"></div>
+        @if (
+          opts().showProgress && c.total > 1 && !(c.step.stepTemplate || tour.defaultTemplate())
+        ) {
+          <div class="ngx-tour-bar" aria-hidden="true">
+            <i [style.transform]="'scaleX(' + (c.index + 1) / c.total + ')'"></i>
+          </div>
+        }
+        <!-- Re-created per step so the new content fades in while the box glides. -->
+        @for (k of [c.index]; track k) {
+          <div class="ngx-tour-body">
+            @if (c.step.stepTemplate || tour.defaultTemplate(); as tpl) {
+              <div [id]="id + '-content'">
+                <ng-container *ngTemplateOutlet="tpl; context: c" />
+              </div>
+            } @else {
+              <header class="ngx-tour-header">
+                @if (c.step.title) {
+                  <h2 class="ngx-tour-title" [id]="id + '-title'">
+                    @if (asTemplate(c.step.title); as t) {
+                      <ng-container *ngTemplateOutlet="t; context: c" />
+                    } @else {
+                      {{ c.step.title }}
+                    }
+                  </h2>
+                }
+                @if (opts().showClose) {
+                  <button
+                    type="button"
+                    class="ngx-tour-close"
+                    [attr.aria-label]="opts().labels.close"
+                    (click)="tour.end()"
+                  >
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M4 4l8 8M12 4l-8 8" />
+                    </svg>
+                  </button>
+                }
+              </header>
+
+              @if (asTemplate(c.step.content); as t) {
+                <div class="ngx-tour-content" [id]="id + '-content'">
+                  <ng-container *ngTemplateOutlet="t; context: c" />
+                </div>
+              } @else if (c.step.html) {
+                <div
+                  class="ngx-tour-content"
+                  [id]="id + '-content'"
+                  [innerHTML]="c.step.content"
+                ></div>
+              } @else {
+                <div class="ngx-tour-content" [id]="id + '-content'">{{ c.step.content }}</div>
               }
-              @if (opts().showClose) {
+
+              <footer class="ngx-tour-footer">
+                @if (opts().showProgress && c.total > 1) {
+                  <span class="ngx-tour-progress" aria-live="polite">{{ progressText() }}</span>
+                }
+                <span class="ngx-tour-spacer"></span>
+                @if (opts().showSkip && !c.isLast) {
+                  <button
+                    type="button"
+                    class="ngx-tour-btn ngx-tour-btn-text"
+                    (click)="tour.skip()"
+                  >
+                    {{ opts().labels.skip }}
+                  </button>
+                }
+                @if (c.index > 0 && tour.hasPrev()) {
+                  <button type="button" class="ngx-tour-btn" (click)="tour.prev()">
+                    {{ c.step.prevBtnTitle || opts().labels.prev }}
+                  </button>
+                }
                 <button
                   type="button"
-                  class="ngx-tour-close"
-                  [attr.aria-label]="opts().labels.close"
-                  (click)="tour.end()"
+                  class="ngx-tour-btn ngx-tour-btn-primary"
+                  [class.ngx-tour-btn-done]="c.isLast"
+                  [disabled]="!canAdvance()"
+                  (click)="tour.next()"
                 >
-                  <svg viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M4 4l8 8M12 4l-8 8" />
-                  </svg>
+                  {{
+                    c.isLast
+                      ? c.step.endBtnTitle || opts().labels.done
+                      : c.step.nextBtnTitle || opts().labels.next
+                  }}
                 </button>
-              }
-            </header>
-
-            @if (asTemplate(c.step.content); as t) {
-              <div class="ngx-tour-content" [id]="id + '-content'">
-                <ng-container *ngTemplateOutlet="t; context: c" />
-              </div>
-            } @else if (c.step.html) {
-              <div
-                class="ngx-tour-content"
-                [id]="id + '-content'"
-                [innerHTML]="c.step.content"
-              ></div>
-            } @else {
-              <div class="ngx-tour-content" [id]="id + '-content'">{{ c.step.content }}</div>
+              </footer>
             }
-
-            <footer class="ngx-tour-footer">
-              @if (opts().showProgress && c.total > 1) {
-                <span class="ngx-tour-progress" aria-live="polite">{{ progressText() }}</span>
-              }
-              <span class="ngx-tour-spacer"></span>
-              @if (opts().showSkip && !c.isLast) {
-                <button type="button" class="ngx-tour-btn ngx-tour-btn-text" (click)="tour.skip()">
-                  {{ opts().labels.skip }}
-                </button>
-              }
-              @if (tour.hasPrev()) {
-                <button type="button" class="ngx-tour-btn" (click)="tour.prev()">
-                  {{ c.step.prevBtnTitle || opts().labels.prev }}
-                </button>
-              }
-              <button
-                type="button"
-                class="ngx-tour-btn ngx-tour-btn-primary"
-                [disabled]="!canAdvance()"
-                (click)="tour.next()"
-              >
-                {{
-                  c.isLast
-                    ? c.step.endBtnTitle || opts().labels.done
-                    : c.step.nextBtnTitle || opts().labels.next
-                }}
-              </button>
-            </footer>
-          }
-          @if (c.step.duration) {
-            <div class="ngx-tour-timer" [style.animation-duration.ms]="c.step.duration"></div>
-          }
-        </div>
-      }
+            @if (c.step.duration) {
+              <div class="ngx-tour-timer" [style.animation-duration.ms]="c.step.duration"></div>
+            }
+          </div>
+        }
+      </div>
     }
   `,
   styleUrl: './tour-overlay.component.css',
@@ -194,6 +212,11 @@ export class TourOverlayComponent {
       ? this.tour.contextFor(s, this.tour.index())
       : null;
   });
+  /** Set while fading out, so the last step stays on screen after the tour has ended. */
+  private readonly frozen = signal<TourStepContext | null>(null);
+  protected readonly leaving = signal(false);
+  protected readonly view = computed(() => this.frozen() ?? this.ctx());
+
   protected readonly titleIsText = computed(() => {
     const t = this.step()?.title;
     return !!t && !(t instanceof TemplateRef);
@@ -207,6 +230,8 @@ export class TourOverlayComponent {
   });
 
   private hole: Rect | null = null;
+  private popPos: { left: number; top: number } | null = null;
+  private popFrom: { left: number; top: number } | null = null;
   private morphFrom: Rect | null = null;
   private morphStart = 0;
   private lastKey = '';
@@ -221,6 +246,7 @@ export class TourOverlayComponent {
       untracked(() => {
         if (busy) return;
         this.morphFrom = this.hole;
+        this.popFrom = this.popPos;
         this.morphStart = performance.now();
         if (index >= 0 && target !== undefined) afterNextRenderFocus(this);
       });
@@ -234,6 +260,14 @@ export class TourOverlayComponent {
       },
     });
     inject(DestroyRef).onDestroy(() => cancelAnimationFrame(this.raf));
+  }
+
+  /** @internal Fades the overlay out; resolves when it can be removed. */
+  leave(): Promise<void> {
+    this.frozen.set(this.ctx());
+    this.leaving.set(true);
+    cancelAnimationFrame(this.raf);
+    return new Promise((r) => setTimeout(r, prefersReducedMotion() ? 0 : LEAVE_MS));
   }
 
   /** @internal */
@@ -286,7 +320,8 @@ export class TourOverlayComponent {
         ? padRect(rectOf(target), pad)
         : { top: vp.height / 2, left: vp.width / 2, width: 0, height: 0 };
     const elapsed = performance.now() - this.morphStart;
-    const k = prefersReducedMotion() || !this.morphFrom ? 1 : Math.min(1, elapsed / MORPH_MS);
+    const t = prefersReducedMotion() ? 1 : Math.min(1, elapsed / MORPH_MS);
+    const k = this.morphFrom ? t : 1;
     const hole = want && this.morphFrom && k < 1 ? lerpRect(this.morphFrom, want, ease(k)) : want;
     this.hole = hole;
 
@@ -324,6 +359,7 @@ export class TourOverlayComponent {
     const sheet = bp > 0 && vp.width < bp;
     if (sheet !== this.sheet()) this.sheet.set(sheet);
     if (sheet) {
+      this.popPos = null;
       pop.style.transform = '';
       pop.dataset['side'] = 'sheet';
       pop.dataset['placed'] = '';
@@ -340,7 +376,15 @@ export class TourOverlayComponent {
       offset: step.offset ?? DEFAULT_OFFSET,
       rtl: this.rtl(),
     });
-    pop.style.transform = `translate(${Math.round(pos.left)}px, ${Math.round(pos.top)}px)`;
+    // Glide from the previous step's spot to the new one, then follow the target exactly.
+    let { left, top } = pos;
+    if (this.popFrom && t < 1) {
+      const e = ease(t);
+      left = this.popFrom.left + (left - this.popFrom.left) * e;
+      top = this.popFrom.top + (top - this.popFrom.top) * e;
+    }
+    this.popPos = { left, top };
+    pop.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
     pop.dataset['side'] = pos.side;
     pop.style.setProperty('--ngx-tour-arrow-pos', pos.arrow === null ? '' : `${pos.arrow}px`);
     pop.dataset['placed'] = '';

@@ -66,9 +66,9 @@ this.tour.start(steps, { stepDefaults: { stepTemplate: this.custom } });`,
 
   theming: `/* styles.css */
 :root {
-  --ngx-tour-accent: #e11d48;
+  --ngx-tour-accent: #628200;
   --ngx-tour-radius: 16px;
-  --ngx-tour-backdrop: rgb(20 10 40 / 0.6);
+  --ngx-tour-backdrop: rgb(20 30 0 / 0.6);
   --ngx-tour-font: 'Inter', sans-serif;
 }
 

@@ -98,6 +98,9 @@ describe('TourService', () => {
     await flush(fixture);
     expect(tour.status()).toBe('idle');
     expect(events.at(-1)).toMatchObject({ type: 'end', reason: 'completed' });
+    // Fades out, then is removed.
+    expect(document.querySelector('ngx-tour-overlay')?.classList).toContain('ngx-tour-leaving');
+    await new Promise((r) => setTimeout(r, 300));
     expect(document.querySelector('ngx-tour-overlay')).toBeNull();
   });
 
