@@ -1,0 +1,441 @@
+/*
+ * ngx-app-tour styles. Everything is scoped under .ngx-tour-root and themed with CSS custom properties.
+ * Override any --ngx-tour-* variable on :root (or a parent) to restyle.
+ */
+.ngx-tour-root {
+  --_z: var(--ngx-tour-z-index, 10000);
+  --_backdrop: var(--ngx-tour-backdrop, rgb(12 14 20 / 0.62));
+  --_bg: var(--ngx-tour-bg, #ffffff);
+  --_fg: var(--ngx-tour-fg, #1b1f27);
+  --_muted: var(--ngx-tour-muted, #5d6675);
+  --_border: var(--ngx-tour-border, rgb(15 23 42 / 0.1));
+  --_accent: var(--ngx-tour-accent, #628200);
+  --_accent-fg: var(--ngx-tour-accent-fg, #ffffff);
+  --_hover: var(--ngx-tour-hover, rgb(15 23 42 / 0.06));
+  --_radius: var(--ngx-tour-radius, 12px);
+  --_shadow: var(
+    --ngx-tour-shadow,
+    0 1px 2px rgb(0 0 0 / 0.06),
+    0 12px 32px -8px rgb(0 0 0 / 0.28)
+  );
+  --_font: var(
+    --ngx-tour-font,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Noto Sans',
+    'Noto Sans Arabic',
+    sans-serif
+  );
+  --_width: var(--ngx-tour-max-width, 340px);
+  --_pulse: var(--ngx-tour-pulse-color, var(--_accent));
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--_z);
+  pointer-events: none;
+  font-family: var(--_font);
+  color: var(--_fg);
+}
+
+.ngx-tour-root[data-theme='dark'] {
+  --_bg: var(--ngx-tour-bg-dark, #1d2129);
+  --_fg: var(--ngx-tour-fg-dark, #eef0f4);
+  --_muted: var(--ngx-tour-muted-dark, #9aa3b2);
+  --_border: var(--ngx-tour-border-dark, rgb(255 255 255 / 0.1));
+  --_accent: var(--ngx-tour-accent-dark, #84bd00);
+  --_accent-fg: var(--ngx-tour-accent-fg-dark, #1c2a00);
+  --_hover: var(--ngx-tour-hover-dark, rgb(255 255 255 / 0.08));
+  --_backdrop: var(--ngx-tour-backdrop-dark, rgb(0 0 0 / 0.7));
+}
+
+@media (prefers-color-scheme: dark) {
+  .ngx-tour-root[data-theme='auto'] {
+    --_bg: var(--ngx-tour-bg-dark, #1d2129);
+    --_fg: var(--ngx-tour-fg-dark, #eef0f4);
+    --_muted: var(--ngx-tour-muted-dark, #9aa3b2);
+    --_border: var(--ngx-tour-border-dark, rgb(255 255 255 / 0.1));
+    --_accent: var(--ngx-tour-accent-dark, #84bd00);
+    --_accent-fg: var(--ngx-tour-accent-fg-dark, #1c2a00);
+    --_hover: var(--ngx-tour-hover-dark, rgb(255 255 255 / 0.08));
+    --_backdrop: var(--ngx-tour-backdrop-dark, rgb(0 0 0 / 0.7));
+  }
+}
+
+.ngx-tour-root.ngx-tour-hidden {
+  display: none;
+}
+
+/* ------------------------------------------------------------ backdrop */
+
+.ngx-tour-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* Only the dimmed shape catches clicks; the spotlight hole lets them through. */
+  pointer-events: none;
+  animation: ngx-tour-fade 200ms ease-out;
+}
+
+.ngx-tour-backdrop path {
+  fill: var(--_backdrop);
+  pointer-events: visiblePainted;
+}
+
+/* Clicks inside the spotlight reach the page only when the step allows it. */
+.ngx-tour-blocker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+}
+
+.ngx-tour-pulse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  box-shadow: 0 0 0 0 var(--_pulse);
+  animation: ngx-tour-pulse 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* ------------------------------------------------------------ popover */
+
+.ngx-tour-popover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(var(--_width), calc(100vw - 16px));
+  min-width: 220px;
+  padding: 16px 16px 12px;
+  background: var(--_bg);
+  color: var(--_fg);
+  border: 1px solid var(--_border);
+  border-radius: var(--_radius);
+  box-shadow: var(--_shadow);
+  pointer-events: auto;
+  outline: none;
+  font-size: 14px;
+  line-height: 1.5;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.ngx-tour-popover[data-placed] {
+  visibility: visible;
+  animation: ngx-tour-enter 220ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.ngx-tour-popover.ngx-tour-busy {
+  opacity: 0 !important;
+  transition: opacity 120ms;
+  animation: none;
+}
+
+.ngx-tour-popover:focus-visible {
+  box-shadow:
+    var(--_shadow),
+    0 0 0 3px color-mix(in srgb, var(--_accent) 45%, transparent);
+}
+
+.ngx-tour-popover.ngx-tour-nudge {
+  animation: ngx-tour-nudge 360ms ease-in-out;
+  opacity: 1;
+}
+
+.ngx-tour-arrow {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border: inherit;
+  border-radius: 2px;
+  display: none;
+}
+
+.ngx-tour-popover[data-side='top'] .ngx-tour-arrow,
+.ngx-tour-popover[data-side='bottom'] .ngx-tour-arrow {
+  display: block;
+  left: calc(var(--ngx-tour-arrow-pos, 50%) - 6px);
+}
+
+.ngx-tour-popover[data-side='left'] .ngx-tour-arrow,
+.ngx-tour-popover[data-side='right'] .ngx-tour-arrow {
+  display: block;
+  top: calc(var(--ngx-tour-arrow-pos, 50%) - 6px);
+}
+
+.ngx-tour-popover[data-side='top'] .ngx-tour-arrow {
+  bottom: -7px;
+  transform: rotate(45deg);
+  border-top-color: transparent;
+  border-left-color: transparent;
+}
+
+.ngx-tour-popover[data-side='bottom'] .ngx-tour-arrow {
+  top: -7px;
+  transform: rotate(45deg);
+  border-bottom-color: transparent;
+  border-right-color: transparent;
+}
+
+.ngx-tour-popover[data-side='left'] .ngx-tour-arrow {
+  right: -7px;
+  transform: rotate(45deg);
+  border-bottom-color: transparent;
+  border-left-color: transparent;
+}
+
+.ngx-tour-popover[data-side='right'] .ngx-tour-arrow {
+  left: -7px;
+  transform: rotate(45deg);
+  border-top-color: transparent;
+  border-right-color: transparent;
+}
+
+/* Bottom sheet on small screens */
+.ngx-tour-popover.ngx-tour-sheet {
+  top: auto;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  border-radius: var(--_radius) var(--_radius) 0 0;
+  padding: 20px 20px calc(16px + env(safe-area-inset-bottom));
+  transform: none !important;
+}
+
+.ngx-tour-popover.ngx-tour-sheet[data-placed] {
+  animation-name: ngx-tour-sheet;
+}
+
+.ngx-tour-popover.ngx-tour-sheet .ngx-tour-arrow {
+  display: none;
+}
+
+/* ------------------------------------------------------------ default content */
+
+.ngx-tour-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ngx-tour-title {
+  flex: 1;
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.ngx-tour-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -6px -8px 0 auto;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--_muted);
+  cursor: pointer;
+}
+
+.ngx-tour-close:hover {
+  background: var(--_hover);
+  color: var(--_fg);
+}
+
+.ngx-tour-close svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.ngx-tour-content {
+  color: var(--_muted);
+  overflow-wrap: anywhere;
+}
+
+.ngx-tour-header + .ngx-tour-content {
+  margin-top: 0;
+}
+
+.ngx-tour-content :where(p) {
+  margin: 0 0 8px;
+}
+
+.ngx-tour-content :where(img, video) {
+  display: block;
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+.ngx-tour-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.ngx-tour-spacer {
+  flex: 1;
+}
+
+.ngx-tour-progress {
+  font-size: 12px;
+  color: var(--_muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ngx-tour-btn {
+  appearance: none;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--_border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--_fg);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 120ms,
+    opacity 120ms;
+}
+
+.ngx-tour-btn:hover:not(:disabled) {
+  background: var(--_hover);
+}
+
+.ngx-tour-btn:focus-visible,
+.ngx-tour-close:focus-visible {
+  outline: 2px solid var(--_accent);
+  outline-offset: 2px;
+}
+
+.ngx-tour-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ngx-tour-btn-text {
+  border-color: transparent;
+  color: var(--_muted);
+}
+
+.ngx-tour-btn-primary {
+  border-color: var(--_accent);
+  background: var(--_accent);
+  color: var(--_accent-fg);
+}
+
+.ngx-tour-btn-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--_accent) 88%, black);
+}
+
+.ngx-tour-timer {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--_accent);
+  transform-origin: left;
+  animation-name: ngx-tour-timer;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+[dir='rtl'] .ngx-tour-timer {
+  transform-origin: right;
+}
+
+/* ------------------------------------------------------------ motion */
+
+@keyframes ngx-tour-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ngx-tour-enter {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes ngx-tour-sheet {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes ngx-tour-nudge {
+  20%,
+  60% {
+    translate: -5px 0;
+  }
+  40%,
+  80% {
+    translate: 5px 0;
+  }
+}
+
+@keyframes ngx-tour-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--_pulse) 70%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 14px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes ngx-tour-timer {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ngx-tour-root *:not(.ngx-tour-timer),
+  .ngx-tour-root {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+  .ngx-tour-pulse {
+    display: none;
+  }
+}

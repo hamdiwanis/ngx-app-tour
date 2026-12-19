@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ngx-app-tour logo concepts</title>
+<style>
+  body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f6f8f1;color:#1c2a00}
+  h1{font-size:22px;margin:32px 40px 4px} p.sub{margin:0 40px 24px;color:#5b6a3c}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;padding:0 40px 40px}
+  .card{border:1px solid #dfe8c8;border-radius:16px;overflow:hidden;background:#fff}
+  .row{display:flex;align-items:center;gap:18px;padding:22px 24px}
+  .row.dark{background:#121a04;color:#e3f99c}
+  .row img{width:72px;height:72px}
+  .row .small{width:28px;height:28px}
+  .word{font-weight:750;font-size:26px;letter-spacing:-.02em}
+  .word b{color:#84bd00;font-weight:750}
+  .row:not(.dark) .word b{color:#628200}
+  .meta{padding:12px 24px 18px;border-top:1px solid #eef3e0;font-size:14px;color:#4a5730}
+  .meta strong{color:#1c2a00}
+  .swatches{display:flex;gap:10px;margin:0 40px 28px}
+  .swatches span{display:flex;align-items:center;gap:8px;font:12px ui-monospace,monospace}
+  .swatches i{width:28px;height:28px;border-radius:8px;display:block;border:1px solid #0001}
+</style></head><body>
+<h1>ngx-app-tour: logo concepts</h1>
+<p class="sub">All in the original logo's greens. Each shown large, at favicon size, and on dark.</p>
+<div class="swatches">
+  <span><i style="background:#84bd00"></i>#84bd00 lime</span>
+  <span><i style="background:#628200"></i>#628200 olive</span>
+  <span><i style="background:#314a00"></i>#314a00 deep</span>
+  <span><i style="background:#e3f99c"></i>#e3f99c pale</span>
+</div>
+<div class="grid" id="grid"></div>
+<script>
+const concepts=[
+ ['1-spotlight-shield.svg','1 · Spotlight shield','Closest to today’s logo: the two-tone shield stays, the figure becomes a spotlight with a flag planted in it. Reads as “Angular + highlight”.'],
+ ['2-tour-path.svg','2 · Tour path','A dotted route through step nodes to a flag. Says “walkthrough” at a glance; works well as an app/npm icon.'],
+ ['3-popover.svg','3 · Popover','The product itself: a step popover pointing at a pulsing target. Most literal, very recognisable in docs.'],
+ ['4-flag-monogram.svg','4 · Flag “t” monogram','A lowercase t whose crossbar is a flag. Most compact; strongest at 16–32 px.'],
+];
+grid.innerHTML=concepts.map(([f,t,d])=>`<div class="card">
+ <div class="row"><img src="${f}" alt=""><img class="small" src="${f}" alt=""><span class="word">ngx-<b>app</b>-tour</span></div>
+ <div class="row dark"><img src="${f}" alt=""><img class="small" src="${f}" alt=""><span class="word">ngx-<b>app</b>-tour</span></div>
+ <div class="meta"><strong>${t}</strong><br>${d}</div></div>`).join('');
+</script>
+</body></html>

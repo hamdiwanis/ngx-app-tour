@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ngx-app-tour">
+  <defs>
+    <mask id="hole"><rect width="512" height="512" fill="#fff"/><circle cx="300" cy="250" r="92" fill="#000"/></mask>
+  </defs>
+  <!-- shield, split light/dark like the original -->
+  <g mask="url(#hole)">
+    <path d="M256 32 448 100 420 380 256 480Z" fill="#628200"/>
+    <path d="M256 32 64 100 92 380 256 480Z" fill="#84bd00"/>
+  </g>
+  <!-- spotlight ring -->
+  <circle cx="300" cy="250" r="92" fill="none" stroke="#e3f99c" stroke-width="14"/>
+  <!-- flag planted in the spotlight -->
+  <path d="M276 312V182" stroke="#314a00" stroke-width="16" stroke-linecap="round"/>
+  <path d="M284 184h74l-18 26 18 26h-74Z" fill="#314a00"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ngx-app-tour">
+  <rect width="512" height="512" rx="120" fill="#628200"/>
+  <path d="M120 140h272v232" fill="#84bd00" opacity="0"/>
+  <!-- the route through the app -->
+  <path d="M132 380C132 300 200 300 236 270S300 200 360 196" fill="none" stroke="#e3f99c" stroke-width="22" stroke-linecap="round" stroke-dasharray="2 44"/>
+  <!-- steps -->
+  <circle cx="132" cy="380" r="30" fill="#84bd00" stroke="#e3f99c" stroke-width="10"/>
+  <circle cx="236" cy="270" r="24" fill="#84bd00" stroke="#e3f99c" stroke-width="10"/>
+  <!-- destination flag -->
+  <path d="M362 300V118" stroke="#e3f99c" stroke-width="18" stroke-linecap="round"/>
+  <path d="M372 120h80l-22 32 22 32h-80Z" fill="#84bd00"/>
+</svg>

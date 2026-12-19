@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ngx-app-tour">
+  <rect width="512" height="512" rx="120" fill="#314a00"/>
+  <!-- a "t" whose crossbar is a flag -->
+  <path d="M206 100v250c0 40 26 62 66 62h52" fill="none" stroke="#84bd00" stroke-width="56" stroke-linecap="round"/>
+  <path d="M206 180h180l-40 52 40 52H206Z" fill="#e3f99c"/>
+  <path d="M206 180h86v104h-86Z" fill="#84bd00"/>
+</svg>

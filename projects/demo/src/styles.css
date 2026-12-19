@@ -1,0 +1,76 @@
+:root {
+  --accent: #628200;
+  --on-accent: #ffffff;
+  --bg: #f7f8fb;
+  --surface: #ffffff;
+  --fg: #151922;
+  --muted: #5f6878;
+  --line: rgb(15 23 42 / 0.09);
+  --code-bg: #0f1320;
+  --code-fg: #d7dcea;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0d1016;
+  --surface: #161a22;
+  --fg: #e9ecf2;
+  --muted: #98a1b1;
+  --line: rgb(255 255 255 / 0.08);
+  --code-bg: #0a0d14;
+  --on-accent: #1c2a00;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Keeps tour targets (and anchors) clear of the sticky header. */
+  scroll-padding-top: 72px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    15px/1.55 system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Noto Sans Arabic',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background 200ms,
+    color 200ms;
+}
+
+a {
+  color: inherit;
+}
+
+code,
+pre {
+  font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+  font-size: 12.5px;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 5px;
+  border: 1px solid currentColor;
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  font:
+    600 11px/1.5 ui-monospace,
+    monospace;
+  text-align: center;
+  opacity: 0.8;
+}
