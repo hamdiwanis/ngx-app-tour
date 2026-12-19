@@ -61,3 +61,11 @@ This project follows the [Code of Conduct](https://github.com/hamdiwanis/ngx-app
 ## License
 
 By contributing, you agree that your contributions are licensed under the [MIT License](https://github.com/hamdiwanis/ngx-app-tour/blob/master/LICENSE).
+
+## Releasing
+
+1. Bump `version` in `projects/ngx-app-tour/package.json` and add the entry to `CHANGELOG.md`.
+2. Merge to `master`.
+3. Create a GitHub release tagged `v<version>` (for example `v2.1.0`).
+
+The `release` workflow then tests, builds and publishes to npm through trusted publishing: no npm token is stored anywhere, and npm adds a provenance statement. Versions with a pre-release suffix (`2.1.0-rc.1`) go to the `next` tag.
