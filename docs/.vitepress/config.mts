@@ -21,7 +21,7 @@ export default defineConfig({
     theme: { light: 'github-light', dark: 'github-dark' },
   },
   themeConfig: {
-    logo: '/logo.png',
+    logo: '/logo.svg',
     nav: [
       { text: 'Guide', link: '/getting-started', activeMatch: '^/(getting-started|installation|guide/)' },
       { text: 'Reference', link: '/reference/tour-service', activeMatch: '^/reference/' },
