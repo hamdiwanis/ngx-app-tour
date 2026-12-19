@@ -89,14 +89,18 @@ kbd {
   position: sticky;
   top: 0;
   z-index: 10;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  max-width: 1160px;
+  margin: 0 auto;
   padding: 12px clamp(16px, 4vw, 40px);
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: saturate(1.4) blur(12px);
-  border-bottom: 1px solid var(--line);
 }
 .brand {
   display: flex;
@@ -437,8 +441,60 @@ h1 {
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-  gap: 16px;
+  gap: 20px;
+}
+.grid > .card {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.card-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 28px;
+}
+.card-info h3 {
+  font-size: 20px;
+  letter-spacing: -0.015em;
+}
+.card-num {
+  font:
+    600 12px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.card-code {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px;
+  border-inline-start: 1px solid var(--line);
+  background: color-mix(in srgb, var(--accent) 4%, var(--bg));
+}
+.card-code app-code {
+  flex: 1;
+}
+.card-info .run {
+  margin-top: auto;
+}
+.card-info .log {
+  align-self: stretch;
+}
+@media (max-width: 860px) {
+  .grid > .card {
+    grid-template-columns: 1fr;
+  }
+  .card-code {
+    border-inline-start: 0;
+    border-top: 1px solid var(--line);
+  }
 }
 .card {
   display: flex;
@@ -696,12 +752,6 @@ h1 {
   opacity: 1;
   translate: 0 0;
 }
-.grid > .reveal:nth-child(3n + 2) {
-  transition-delay: 70ms;
-}
-.grid > .reveal:nth-child(3n + 3) {
-  transition-delay: 140ms;
-}
 
 /* Hero entrance */
 .hero-copy > *,
@@ -770,7 +820,7 @@ h1 {
     border-color 220ms ease;
 }
 .card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
   box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.35);
 }

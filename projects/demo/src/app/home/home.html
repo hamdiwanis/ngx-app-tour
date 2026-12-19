@@ -72,123 +72,147 @@
   <h2 appReveal class="section-title">Examples</h2>
   <div class="grid">
     <article appReveal class="card">
-      <h3>Interactive steps</h3>
-      <p class="muted">
-        Let users do the thing. Next unlocks from a signal, or the step waits for a DOM event.
-      </p>
-      <div class="mini-form">
-        <input
-          tourAnchor="name"
-          placeholder="Your name"
-          [value]="name()"
-          (input)="name.set($any($event.target).value)"
-          aria-label="Your name"
-        />
-        <label tourAnchor="agree"><input type="checkbox" /> I like tours</label>
-        <button class="btn" type="button" tourAnchor="submit">Submit</button>
+      <div class="card-info">
+        <span class="card-num">01</span>
+        <h3>Interactive steps</h3>
+        <p class="muted">
+          Let users do the thing. Next unlocks from a signal, or the step waits for a DOM event.
+        </p>
+        <div class="mini-form">
+          <input
+            tourAnchor="name"
+            placeholder="Your name"
+            [value]="name()"
+            (input)="name.set($any($event.target).value)"
+            aria-label="Your name"
+          />
+          <label tourAnchor="agree"><input type="checkbox" /> I like tours</label>
+          <button class="btn" type="button" tourAnchor="submit">Submit</button>
+        </div>
+        <button class="btn btn-primary run" type="button" (click)="runInteractive()">Run</button>
       </div>
-      <button class="btn btn-primary run" type="button" (click)="runInteractive()">Run</button>
-      <app-code [code]="snippets.interactive" />
+      <div class="card-code"><app-code [code]="snippets.interactive" /></div>
     </article>
 
     <article appReveal class="card" tourAnchor="ex-custom">
-      <h3>Custom templates</h3>
-      <p class="muted">
-        Per step, per tour, or app-wide with <code>*tourStepTemplate</code>. Typed context.
-      </p>
-      <button class="btn btn-primary run" type="button" (click)="runCustom()">Run</button>
-      <app-code [code]="snippets.custom" [lang]="'html'" />
-    </article>
-
-    <article appReveal class="card">
-      <h3>Auto-advance</h3>
-      <p class="muted">
-        Feature highlights that play by themselves, with a countdown bar. Click outside to stop.
-      </p>
-      <button class="btn btn-primary run" type="button" (click)="runAuto()">Run</button>
-      <app-code [code]="snippets.auto" [lang]="'ts'" />
-    </article>
-
-    <article appReveal class="card">
-      <h3>Dynamic &amp; missing targets</h3>
-      <p class="muted">
-        Waits for lazy content. Falls back gracefully when a target never shows up.
-      </p>
-      <div class="late-slot">
-        @if (lateCard()) {
-          <div id="late-card" class="late-card">✨ Lazy-loaded card</div>
-        } @else {
-          <div class="late-placeholder muted small">(appears 1.2 s after you click Run)</div>
-        }
+      <div class="card-info">
+        <span class="card-num">02</span>
+        <h3>Custom templates</h3>
+        <p class="muted">
+          Per step, per tour, or app-wide with <code>*tourStepTemplate</code>. Typed context.
+        </p>
+        <button class="btn btn-primary run" type="button" (click)="runCustom()">Run</button>
       </div>
-      <button class="btn btn-primary run" type="button" (click)="runDynamic()">Run</button>
-      <app-code [code]="snippets.dynamic" [lang]="'ts'" />
+      <div class="card-code"><app-code [code]="snippets.custom" [lang]="'html'" /></div>
     </article>
 
     <article appReveal class="card">
-      <h3>Theming</h3>
-      <p class="muted">CSS variables, light / dark / auto. Pick an accent, then run any tour.</p>
-      <div class="swatches" role="radiogroup" aria-label="Accent color">
-        @for (c of site.accents; track c.light) {
-          <button
-            type="button"
-            class="swatch"
-            role="radio"
-            [attr.aria-checked]="site.accent() === c"
-            [attr.aria-label]="c.light"
-            [style.background]="c.light"
-            (click)="site.accent.set(c)"
-          ></button>
-        }
-        <button class="btn" type="button" (click)="site.toggleTheme($event)">
-          {{ site.theme() === 'dark' ? 'Light' : 'Dark' }} mode
+      <div class="card-info">
+        <span class="card-num">03</span>
+        <h3>Auto-advance</h3>
+        <p class="muted">
+          Feature highlights that play by themselves, with a countdown bar. Click outside to stop.
+        </p>
+        <button class="btn btn-primary run" type="button" (click)="runAuto()">Run</button>
+      </div>
+      <div class="card-code"><app-code [code]="snippets.auto" [lang]="'ts'" /></div>
+    </article>
+
+    <article appReveal class="card">
+      <div class="card-info">
+        <span class="card-num">04</span>
+        <h3>Dynamic &amp; missing targets</h3>
+        <p class="muted">
+          Waits for lazy content. Falls back gracefully when a target never shows up.
+        </p>
+        <div class="late-slot">
+          @if (lateCard()) {
+            <div id="late-card" class="late-card">✨ Lazy-loaded card</div>
+          } @else {
+            <div class="late-placeholder muted small">(appears 1.2 s after you click Run)</div>
+          }
+        </div>
+        <button class="btn btn-primary run" type="button" (click)="runDynamic()">Run</button>
+      </div>
+      <div class="card-code"><app-code [code]="snippets.dynamic" [lang]="'ts'" /></div>
+    </article>
+
+    <article appReveal class="card">
+      <div class="card-info">
+        <span class="card-num">05</span>
+        <h3>Theming</h3>
+        <p class="muted">CSS variables, light / dark / auto. Pick an accent, then run any tour.</p>
+        <div class="swatches" role="radiogroup" aria-label="Accent color">
+          @for (c of site.accents; track c.light) {
+            <button
+              type="button"
+              class="swatch"
+              role="radio"
+              [attr.aria-checked]="site.accent() === c"
+              [attr.aria-label]="c.light"
+              [style.background]="c.light"
+              (click)="site.accent.set(c)"
+            ></button>
+          }
+          <button class="btn" type="button" (click)="site.toggleTheme($event)">
+            {{ site.theme() === 'dark' ? 'Light' : 'Dark' }} mode
+          </button>
+        </div>
+      </div>
+      <div class="card-code"><app-code [code]="snippets.theming" [lang]="'css'" /></div>
+    </article>
+
+    <article appReveal class="card">
+      <div class="card-info">
+        <span class="card-num">06</span>
+        <h3>RTL &amp; i18n</h3>
+        <p class="muted">
+          Placements, arrows and keyboard mirror in right-to-left layouts. All labels translatable.
+        </p>
+        <button class="btn btn-primary run" type="button" (click)="runRtl()">Run in Arabic</button>
+      </div>
+      <div class="card-code"><app-code [code]="snippets.rtl" [lang]="'ts'" /></div>
+    </article>
+
+    <article appReveal class="card">
+      <div class="card-info">
+        <span class="card-num">07</span>
+        <h3>Show once</h3>
+        <p class="muted">
+          <code>startIfNotSeen()</code> remembers completed or skipped tours (localStorage by
+          default, pluggable).
+        </p>
+        <p class="small">
+          Welcome tour:
+          <strong>{{ seen() ? 'seen' : 'not seen yet' }}</strong>
+        </p>
+        <button class="btn run" type="button" (click)="resetWelcome()" [disabled]="!seen()">
+          Forget it
         </button>
       </div>
-      <app-code [code]="snippets.theming" [lang]="'css'" />
+      <div class="card-code"><app-code [code]="snippets.quick" [lang]="'ts'" /></div>
     </article>
 
     <article appReveal class="card">
-      <h3>RTL &amp; i18n</h3>
-      <p class="muted">
-        Placements, arrows and keyboard mirror in right-to-left layouts. All labels translatable.
-      </p>
-      <button class="btn btn-primary run" type="button" (click)="runRtl()">Run in Arabic</button>
-      <app-code [code]="snippets.rtl" [lang]="'ts'" />
-    </article>
-
-    <article appReveal class="card">
-      <h3>Show once</h3>
-      <p class="muted">
-        <code>startIfNotSeen()</code> remembers completed or skipped tours (localStorage by default,
-        pluggable).
-      </p>
-      <p class="small">
-        Welcome tour:
-        <strong>{{ seen() ? 'seen' : 'not seen yet' }}</strong>
-      </p>
-      <button class="btn run" type="button" (click)="resetWelcome()" [disabled]="!seen()">
-        Forget it
-      </button>
-      <app-code [code]="snippets.quick" [lang]="'ts'" />
-    </article>
-
-    <article class="card wide">
-      <h3>Events &amp; signals</h3>
-      <p class="muted">
-        Typed events for analytics, and signals for templates. Live from this page:
-      </p>
-      <div class="log" role="log" aria-live="off">
-        @for (row of log(); track $index) {
-          <div class="log-row">
-            <span class="muted">{{ row.t }}</span>
-            <span class="tag" [attr.data-type]="row.e.type">{{ row.e.type }}</span>
-            <span>{{ describe(row.e) }}</span>
-          </div>
-        } @empty {
-          <div class="muted small">Run a tour to see events.</div>
-        }
+      <div class="card-info">
+        <span class="card-num">08</span>
+        <h3>Events &amp; signals</h3>
+        <p class="muted">
+          Typed events for analytics, and signals for templates. Live from this page:
+        </p>
+        <div class="log" role="log" aria-live="off">
+          @for (row of log(); track $index) {
+            <div class="log-row">
+              <span class="muted">{{ row.t }}</span>
+              <span class="tag" [attr.data-type]="row.e.type">{{ row.e.type }}</span>
+              <span>{{ describe(row.e) }}</span>
+            </div>
+          } @empty {
+            <div class="muted small">Run a tour to see events.</div>
+          }
+        </div>
       </div>
-      <app-code [code]="snippets.events" [lang]="'ts'" />
+      <div class="card-code"><app-code [code]="snippets.events" [lang]="'ts'" /></div>
     </article>
   </div>
 </main>
