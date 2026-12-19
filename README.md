@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://hamdiwanis.github.io/ngx-app-tour/">
-    <img src="https://raw.githubusercontent.com/hamdiwanis/ngx-app-tour/master/logo.png" alt="ngx-app-tour" width="140">
+    <img src="https://hamdiwanis.github.io/ngx-app-tour/logo.svg" alt="ngx-app-tour" width="140">
   </a>
 </p>
 
