@@ -1,42 +1,42 @@
 /* ngx-app-tour brand: the logo's greens. */
 :root {
-  --vp-c-brand-1: #4f6b00;
-  --vp-c-brand-2: #628200;
-  --vp-c-brand-3: #84bd00;
-  --vp-c-brand-soft: rgba(132, 189, 0, 0.16);
+  --vp-c-brand-1: #037a33;
+  --vp-c-brand-2: #0a8a3a;
+  --vp-c-brand-3: #4fb406;
+  --vp-c-brand-soft: rgba(79, 180, 6, 0.14);
 
   --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: linear-gradient(120deg, #4f6b00 10%, #84bd00 60%, #b5e04a);
-  --vp-home-hero-image-background-image: linear-gradient(135deg, rgba(132, 189, 0, 0.5) 30%, rgba(227, 249, 156, 0.6));
+  --vp-home-hero-name-background: linear-gradient(120deg, #037a33 10%, #2a9d0a 55%, #8ee21f);
+  --vp-home-hero-image-background-image: linear-gradient(135deg, rgba(79, 180, 6, 0.5) 30%, rgba(22, 160, 74, 0.4));
   --vp-home-hero-image-filter: blur(56px);
 
-  --vp-button-brand-bg: #628200;
-  --vp-button-brand-hover-bg: #6f9300;
-  --vp-button-brand-active-bg: #4f6b00;
+  --vp-button-brand-bg: #037a33;
+  --vp-button-brand-hover-bg: #0a8a3a;
+  --vp-button-brand-active-bg: #006427;
   --vp-button-brand-text: #fff;
   --vp-button-brand-hover-text: #fff;
   --vp-button-brand-active-text: #fff;
 
   /* the tour itself follows the site's colours */
-  --ngx-tour-accent: #628200;
+  --ngx-tour-accent: #037a33;
 }
 
 .dark {
-  --vp-c-brand-1: #a6d93a;
-  --vp-c-brand-2: #84bd00;
-  --vp-c-brand-3: #628200;
-  --vp-c-brand-soft: rgba(132, 189, 0, 0.18);
-  --vp-c-bg: #0d1007;
-  --vp-c-bg-alt: #11150a;
-  --vp-c-bg-soft: #171c0f;
-  --vp-c-bg-elv: #171c0f;
-  --vp-button-brand-bg: #84bd00;
-  --vp-button-brand-hover-bg: #95cc14;
-  --vp-button-brand-active-bg: #6f9e00;
-  --vp-button-brand-text: #142000;
-  --vp-button-brand-hover-text: #142000;
-  --vp-button-brand-active-text: #142000;
-  --vp-home-hero-image-background-image: linear-gradient(135deg, rgba(132, 189, 0, 0.45) 30%, rgba(98, 130, 0, 0.35));
+  --vp-c-brand-1: #8ee21f;
+  --vp-c-brand-2: #4fb406;
+  --vp-c-brand-3: #2a8f00;
+  --vp-c-brand-soft: rgba(79, 180, 6, 0.18);
+  --vp-c-bg: #07110a;
+  --vp-c-bg-alt: #0a160d;
+  --vp-c-bg-soft: #101d13;
+  --vp-c-bg-elv: #101d13;
+  --vp-button-brand-bg: #4fb406;
+  --vp-button-brand-hover-bg: #63c81a;
+  --vp-button-brand-active-bg: #3f9a00;
+  --vp-button-brand-text: #04230d;
+  --vp-button-brand-hover-text: #04230d;
+  --vp-button-brand-active-text: #04230d;
+  --vp-home-hero-image-background-image: linear-gradient(135deg, rgba(79, 180, 6, 0.45) 30%, rgba(3, 122, 51, 0.4));
 }
 
 @media (min-width: 640px) {
@@ -71,7 +71,7 @@
 
 /* "Hot reload for Go": a slow heat shimmer */
 .VPHero .text {
-  background: linear-gradient(100deg, var(--vp-c-text-1) 40%, #84bd00 50%, var(--vp-c-text-1) 60%);
+  background: linear-gradient(100deg, var(--vp-c-text-1) 40%, #4fb406 50%, var(--vp-c-text-1) 60%);
   background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -100,8 +100,8 @@
   animation: at-breathe 3.2s ease-in-out infinite;
 }
 @keyframes at-breathe {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(98, 130, 0, 0); }
-  50% { box-shadow: 0 6px 24px -4px rgba(98, 130, 0, 0.5); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(3, 122, 51, 0); }
+  50% { box-shadow: 0 6px 24px -4px rgba(3, 122, 51, 0.5); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -118,7 +118,7 @@
 .VPFeature:hover {
   border-color: var(--vp-c-brand-2);
   transform: translateY(-2px);
-  box-shadow: 0 12px 32px -12px rgba(98, 130, 0, 0.3);
+  box-shadow: 0 12px 32px -12px rgba(3, 122, 51, 0.3);
 }
 .VPFeature .icon {
   color: var(--vp-c-brand-1);

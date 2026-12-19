@@ -12,7 +12,7 @@ export default defineConfig({
   srcExclude: ['README.md', 'REVIEW.md', 'concepts/**', 'logo/**'],
   head: [
     ['link', { rel: 'icon', type: 'image/png', href: '/ngx-app-tour/logo.png' }],
-    ['meta', { name: 'theme-color', content: '#628200' }],
+    ['meta', { name: 'theme-color', content: '#037a33' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:title', content: 'ngx-app-tour: product tours for Angular' }],
     ['meta', { property: 'og:description', content: 'Spotlight any element, guide users step by step, and wait for them to act. Zero dependencies.' }],
